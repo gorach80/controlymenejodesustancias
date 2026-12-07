@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unidad Temática 3 · Almacenamiento, Transporte y Uso de EPP según Sustancia</title>
+<style>
+  :root {
+    --navy: #112240;
+    --navy-light: #1e3a5f;
+    --blue: #1d4ed8;
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-500: #64748b;
+    --slate-700: #334155;
+    --slate-900: #0f172a;
+    --emerald: #059669;
+    --amber: #b45309;
+    --rose: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(17, 34, 64, 0.16);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 0; color: #cbd5e1; font-size: 13.5px; max-width: 820px; }
+  .url-bar {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--slate-200);
+  }
+  .tab-btn {
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    color: var(--slate-700);
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .card {
+    background: #fff;
+    border: 1px solid var(--slate-200);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 18px; color: var(--navy); }
+  .card h3 { margin: 0 0 6px; font-size: 15px; color: var(--slate-900); }
+  .muted { color: var(--slate-500); font-size: 12.5px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+  .subcard {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--blue);
+    color: #fff;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn-dark { background: var(--navy); color: #fff; }
+  .btn-outline { background: #fff; color: var(--slate-700); border: 1px solid #cbd5e1; }
+  .btn-green { background: var(--emerald); color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid var(--slate-200); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--navy); color: #fff; font-weight: 700; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-family: inherit;
+    background: #fff;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .kpi {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .compat-ok { background: #dcfce7; color: #166534; font-weight: 700; cursor: pointer; text-align: center; }
+  .compat-warn { background: #fef3c7; color: #92400e; font-weight: 700; cursor: pointer; text-align: center; }
+  .compat-bad { background: #fee2e2; color: #991b1b; font-weight: 800; cursor: pointer; text-align: center; }
+  .hidden { display: none !important; }
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 11px;
+    margin-bottom: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .option-btn.selected { border-color: var(--blue); background: #eff6ff; font-weight: 700; }
+  .option-btn.right { border-color: #059669; background: #ecfdf5; color: #065f46; font-weight: 700; }
+  .option-btn.wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  @media print { .no-print { display: none !important; } body { background: #fff; } }
+</style>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<body>
+<div class="container">
+  <header class="hero">
+    <span class="badge">UNIDAD TEMÁTICA 3 · VERSIÓN INTERACTIVA OFFLINE</span>
+    <h1>Almacenamiento, Transporte y Manipulación Segura</h1>
+    <p>Manipulación y uso de EPP según tipo de sustancia: gestión técnica de compatibilidades, transporte regulado, selección de EPP y mitigación operativa de contingencias químicas.</p>
+    <div class="url-bar no-print">
+      <div>URL activa de pestaña: <strong id="active-hash" class="mono" style="color:#93c5fd;">#/resumen</strong></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline" type="button" onclick="copyCurrentUrl()">Copiar URL de pestaña</button>
+        <button class="btn btn-green" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs no-print" id="tab-nav"></nav>
+
+  <main id="app-root"></main>
+</div>
+
+<script>
+const DATA = {"UNIT_META":{"badge":"UNIDAD TEMÁTICA 3","title":"Almacenamiento, Transporte y Manipulación Segura","subtitle":"Manipulación y uso de EPP según tipo de sustancia: gestión técnica de compatibilidades, transporte regulado, selección de EPP y mitigación operativa de contingencias químicas.","learningOutcome":"Selecciona Equipos de Protección Personal (EPP) adecuados según tipo de peligro (químico, corrosivo, tóxico, inflamable, oxidante y gases a presión), integrando SGA/GHS, SDS Sección 8, jerarquía de controles y normativa ecuatoriana vigente.","pdfPages":36,"caseCompany":"Química Cotopaxi S.A. (Quito · 120 trabajadores · 38 sustancias · USD 48,000/año)","dateLabel":"Ingeniería Industrial · Seguridad Industrial"},"LEARNING_OUTCOMES":[{"code":"3.1","text":"Evalúa condiciones físicas y normativas para el almacenamiento seguro según compatibilidades reactivas (SGA / NTE INEN 2266 / RTE INEN 078)."},{"code":"3.2","text":"Aplica normativas y códigos técnicos para el transporte seguro (paneles naranjas, números ONU, Ley de Tránsito arts. 47–52, Libro Naranja y hojas de seguridad)."},{"code":"3.3","text":"Selecciona Equipos de Protección Personal (EPP) adecuados según la tipología de peligro intrínseco (químico, corrosivo, tóxico, inflamable, oxidante y gases a presión)."},{"code":"3.4","text":"Implementa medidas operativas estandarizadas para reducir riesgos en el manejo manual (regla OIT 25 kg), trasvase, control de derrames y gestión del programa de EPP."}],"TABS":[{"id":"resumen","shortTitle":"Resumen y Mapa","title":"Resumen Ejecutivo, Cadena de Custodia y Mapa Mental","subtitle":"RdA 3.1–3.4, bloques temáticos, flujo operativo de 5 etapas, mapa de 6 ramas y marco legal.","hash":"#/resumen"},{"id":"sga-sds-bodega","shortTitle":"SGA, SDS y Bodega","title":"Clasificación SGA, SDS (16 Secciones), Bodega y Transporte","subtitle":"9 pictogramas, matriz 6×6 de compatibilidad química, contención 110% y transporte regulado.","hash":"#/sga-sds-bodega"},{"id":"selector-epp","shortTitle":"Selector de EPP","title":"Jerarquía de Controles, Selector Interactivo de EPP y Programa","subtitle":"Filtros A/B/E/K/P, guantes EN 374, permeación vs. degradación y matriz de tareas.","hash":"#/selector-epp"},{"id":"calculadoras-cotopaxi","shortTitle":"6 Fórmulas y Dashboard","title":"6 Calculadoras Paso a Paso y Dashboard Química Cotopaxi S.A.","subtitle":"IF/IG, vida útil de cartucho, ppm ↔ mg/m³, uso correcto, test y ROI en 3 escenarios.","hash":"#/calculadoras-cotopaxi"},{"id":"glosario-test","shortTitle":"Glosario y Test","title":"Glosario Técnico (24 Términos) y Autoevaluación Oficial (12)","subtitle":"Buscador terminológico, 8 reactivos con clave verificada y 4 casos de desarrollo.","hash":"#/glosario-test"},{"id":"caso-cotopaxi","shortTitle":"Caso Cotopaxi","title":"Taller Integrador: Química Cotopaxi S.A. (Del 61% al 90%)","subtitle":"Diagnóstico 6 ramas, matriz de 3 puestos críticos, plan 12 meses y rúbrica de 100 pts.","hash":"#/caso-cotopaxi/fase-1"}],"THEMATIC_CARDS":[{"code":"3.1","title":"Almacenamiento Seguro","standardTag":"SGA / NTE INEN 2266 / RTE 078","accentHex":"#0369a1","summary":"Control de condiciones termodinámicas (< 30 °C), ventilación forzada, contención secundaria del 110% y segregación obligatoria por incompatibilidad reactiva.","parameters":["Contención 110% del mayor envase (tambor 200 L exige dique de 220 L) y apilado ≤ 3 m.","Matriz de compatibilidad: oxidantes lejos de inflamables; ácidos lejos de bases e hipoclorito.","Ducha de emergencia y lavaojos a < 10 s (15 min irrigación), extintores cada 15 m y control FEFO."],"targetTab":"sga-sds-bodega"},{"code":"3.2","title":"Transporte Terrestre y Manejo","standardTag":"Ley Tránsito / RTE 078 / ONU","accentHex":"#059669","summary":"Cadena de custodia desde recepción hasta dosificación: regla OIT de 25 kg en manejo manual, traslado interno en rutas exclusivas y rotulación reglamentaria en vía pública.","parameters":["Manipulación manual máx. 25 kg (Convenio 127 OIT); tambor 200 L siempre en carro con freno o grúa.","Transporte público (Ley de Tránsito arts. 47–52): paneles naranjas, número ONU y rombos en 4 costados.","Documentación obligatoria: hoja de emergencia (ERG), SDS vigente en español y conductor habilitado."],"targetTab":"sga-sds-bodega"},{"code":"3.3","title":"Manipulación y Uso de EPP","standardTag":"DE 255 / EN 374 / EN 143-371","accentHex":"#b45309","summary":"Selección técnica desde la sustancia hacia la persona (SDS Sección 8): compatibilidad del elastómero, código de filtros respiratorios y prueba de ajuste (fit test).","parameters":["Elastómeros EN 374: nitrilo (xileno/tolueno), neopreno (ácidos/bases), butilo (acetona/MEK), laminado PE/EVOH (isocianatos).","Filtros EN 143/371: A marrón, B gris, E amarillo, K verde, P blanco (P3 = 99.95%) y aire suministrado en IDLH/isocianatos.","Cumplimiento DE 255 (2024): entrega gratuita certificada, registro firmado, capacitación y fit test anual."],"targetTab":"selector-epp"},{"code":"3.4","title":"Prácticas, Derrames y Programa","standardTag":"Jerarquía NIOSH / ISO 45001","accentHex":"#dc2626","summary":"Integración del EPP como última barrera de la jerarquía de controles, respuesta ante derrames menores/mayores y tablero mensual de indicadores (del 61.3% al ≥ 90%).","parameters":["Jerarquía: Eliminación → Sustitución → Ingeniería → Administrativos → EPP para riesgo residual.","Kits antiderrame señalizados: absorbentes, neutralizante por familia y EPP específico (derrame mayor: evacuar).","Control por tablero: segregación 100%, SDS 38/38, uso observado ≥ 90%, fit test 22/22 y ROI con costo iceberg."],"targetTab":"calculadoras-cotopaxi"}],"CHAIN_OF_CUSTODY_STAGES":[{"step":1,"title":"Recepción","accentHex":"#1d4ed8","rules":["Verificar etiqueta SGA en español y SDS vigente (< 5 años).","Inspección física de envases; rechazar tambores abollados o fugando.","Validar inclusión en matriz de EPP antes del ingreso a planta."]},{"step":2,"title":"Traslado Externo","accentHex":"#0369a1","rules":["Vehículo autorizado (Ley de Tránsito arts. 47–52 y RTE INEN 078).","Paneles naranjas con código de peligro + número ONU y 4 rombos.","Hoja de emergencia (ERG), ruta aprobada y entrega en horario de baja concurrencia."]},{"step":3,"title":"Bodega Segura","accentHex":"#059669","rules":["Segregación estricta por compatibilidad (≥ 3 m o barrera; gases ≥ 6 m).","Contención secundaria 110%, temperatura < 30 °C, apilado ≤ 3 m y FEFO.","Kit antiderrame accesible, ducha/lavaojos < 10 s y extintores cada 15 m."]},{"step":4,"title":"Traslado Interno","accentHex":"#b45309","rules":["Regla OIT: máx. 25 kg manual; tambor 200 kg solo con carro con freno o montacargas.","Empujar carro (nunca tirar); montacargas certificado con carga baja e inclinada atrás.","Rutas exclusivas lejos de oficinas y comedores; vidrio siempre en canastillas."]},{"step":5,"title":"Manipulación y Uso","accentHex":"#dc2626","rules":["Dosificación cerrada y ventilación por extracción localizada prioritaria.","EPP exacto según SDS Sección 8, prueba de ajuste y pre-enjuague de guantes.","Etiqueta en todo envase de trasvase (nunca envases de alimentos); recambio por vida útil."]}],"MENTAL_MAP_BRANCHES":[{"id":"rama-1","number":1,"title":"1. Clasificar el Peligro","subtitle":"SGA/GHS y 9 pictogramas","accentHex":"#dc2626","items":["SGA/GHS (ONU 11.ª rev. 2023): 9 pictogramas y palabra de advertencia («Peligro» / «Atención»).","Indicaciones de peligro (H) y consejos de prudencia (P) como embrión de la matriz.","6 clases dominantes: inflamable, corrosivo, tóxico, oxidante, gas a presión, nocivo/irritante.","NFPA 704 es código de bomberos: complementa pared, jamás sustituye etiqueta SGA."]},{"id":"rama-2","number":2,"title":"2. Conocer la Sustancia","subtitle":"Hoja de Datos de Seguridad (SDS)","accentHex":"#b45309","items":["16 secciones estandarizadas; Sección 8 dicta el EPP exacto y límites OEL/TLV/TWA/STEL.","Sección 2 (peligros), Sección 5–6 (emergencia/derrames), Sección 7 (almacenamiento).","Disponibilidad en punto de uso (archivador o QR) en < 1 minuto y vigencia < 5 años.","Control de compras: ningún químico ingresa sin SDS en español y evaluación previa."]},{"id":"rama-3","number":3,"title":"3. Almacenar Seguro","subtitle":"Segregación e infraestructura","accentHex":"#0369a1","items":["Incompatibles nunca juntos: oxidante–inflamable, ácido–base, ácido–hipoclorito.","Contención 110% (220 L por tambor 200 L), piso impermeable, ventilación y T < 30 °C.","Apilado ≤ 3 m, pasillo principal ≥ 3.20 m, extintores cada 15 m, lavaojos < 10 s.","Rotación FEFO, acceso restringido, kit antiderrame y cumplimiento RTE INEN 078 / NTE 2266."]},{"id":"rama-4","number":4,"title":"4. Transportar y Manipular","subtitle":"Cadena de custodia del químico","accentHex":"#059669","items":["Manipulación manual máx. 25 kg (Convenio 127 OIT); prohibido rodar tambores de 200 kg.","Carros porta-tambores con fijación y freno; montacargas con operador certificado.","Rutas internas exclusivas y protocolo diferenciado para derrame pequeño vs. mayor.","Vía pública: Ley de Tránsito arts. 47–52, paneles naranjas, número ONU y Libro Naranja."]},{"id":"rama-5","number":5,"title":"5. Seleccionar el EPP","subtitle":"Jerarquía y barrera por zona","accentHex":"#2563eb","items":["Jerarquía NIOSH/ISO 45001: el EPP es la última barrera para gestionar riesgo residual.","Protección por zona: respiratoria (A/B/E/K/P + escalera OEL), ojos/cara, manos (EN 374), cuerpo y pies.","Distinguir permeación molecular invisible vs. degradación física visible en guantes.","4 preguntas del selector: ¿Qué? ¿Cuánto? ¿Cómo? ¿Quién?"]},{"id":"rama-6","number":6,"title":"6. Gestionar el Programa","subtitle":"De la matriz al tablero mensual","accentHex":"#4f46e5","items":["Matriz de EPP por puesto (14 puestos × 38 sustancias en Cotopaxi) revisada ante cambios.","Entrega gratuita con firma (DE 255), capacitación y fit test anual + sellado diario.","Recambio por vida útil (destrucción del EPP vencido) y análisis de Costo Total (TCO).","Tablero mensual (uso ≥ 90%, test ≥ 90%, segregación 100%) y ROI con Res. CD 513."]}],"NORMATIVE_LEVELS":[{"level":"Nivel 1 · Internacional (Clasificación y Certificación EPP)","scope":"Estándares globales de referencia técnica","standards":[{"code":"SGA / GHS (ONU, 11.ª rev. 2023)","detail":"Unifica criterios de peligro, 9 pictogramas, frases H/P y formato de SDS de 16 secciones."},{"code":"EN 374 / EN 166 / EN 143-371","detail":"Certificación europea de guantes contra químicos (niveles 1–6), protección ocular y filtros respiratorios."},{"code":"ANSI Z87.1 / NIOSH 42 CFR 84 / ISO 45001","detail":"Protección ocular americana, certificación de respiradores y jerarquía de controles en SGSST."}]},{"level":"Nivel 2 · Mercancías Peligrosas (Transporte)","scope":"Reglamento Modelo ONU","standards":[{"code":"Libro Naranja ONU","detail":"Lista de mercancías peligrosas con número ONU (4 dígitos), clases 1 a 9, grupos de embalaje I–III y guía ERG."}]},{"level":"Nivel 3 · Técnico Ecuatoriano (Familia INEN)","scope":"Requisitos técnicos obligatorios en bodega, etiquetado y EPP","standards":[{"code":"NTE INEN 2266 y RTE INEN 078","detail":"Transporte, almacenamiento y manejo seguro de materiales peligrosos, segregación y documentación."},{"code":"NTE INEN 2288","detail":"Etiquetado de precaución para productos químicos industriales peligrosos."},{"code":"RTE INEN 181 / NTE 2068 / NTE-EN 374 / NTE 744","detail":"Protección respiratoria, adopción ecuatoriana de guantes químicos EN 374 y vestimenta contra calor/llama."}]},{"level":"Nivel 4 · Legal Ecuatoriano (Obligación Patronal y Vial)","scope":"Exigibilidad jurídica, financiamiento y transporte público","standards":[{"code":"Decreto Ejecutivo 255 (2024)","detail":"Reglamento SST (RO 554): exige entrega gratuita de EPP certificados, capacitación, registro firmado y SDS en puesto."},{"code":"Código del Trabajo (arts. 42 y 434)","detail":"Obligación del empleador de proveer ropa/EPP adecuados y mantener reglamento de higiene y seguridad."},{"code":"Resolución CD 513 IESS (2016)","detail":"Reglamento del Seguro General de Riesgos del Trabajo: prima diferencial vinculada a siniestralidad (IF/IG)."},{"code":"Ley de Tránsito (arts. 47–52)","detail":"Requisitos de vehículo, conductor habilitado, señalización y rutas para transporte terrestre de sustancias peligrosas."}]}],"SGA_HAZARD_CLASSES":[{"code":"GHS02","name":"Inflamables","symbolName":"Llama","examples":"Tolueno, xileno, acetato de etilo, thinner","hPhrases":"H225/H226 (líquido/vapores inflamables), H304, H336","pPhrases":"P210 (lejos de calor/chispas), P243 (descargas estáticas), P280","eppSummary":"Algodón antiestático (prohibido sintético), respirador filtro A (marrón), gafas laterales, guantes nitrilo 0.4 mm, bota S1/S3 antiestática.","storageRule":"Jaula antiexplosiva, ventilación forzada a nivel de piso, T < 30 °C, lejos de oxidantes y fuentes de ignición.","accentHex":"#dc2626"},{"code":"GHS05 (Ácido)","name":"Corrosivo Ácido","symbolName":"Corrosión sobre mano y metal","examples":"Ácido clorhídrico 32%, ácido sulfúrico, nítrico","hPhrases":"H314 (quemaduras graves en piel y ojos), H335","pPhrases":"P280, P303+P361+P353, P305+P351+P338","eppSummary":"Careta facial obligatoria al decantar, guantes neopreno o PVC nivel 5+ (EN 374-K), delantal + mangas, bota de goma, filtro E (amarillo) si hay niebla.","storageRule":"Bandeja de contención 110%, nunca encima ni junto a bases o hipoclorito (libera gas cloro); lavaojos < 10 s.","accentHex":"#b45309"},{"code":"GHS05 (Base)","name":"Corrosivo Base (Álcali)","symbolName":"Corrosión sobre mano y metal","examples":"Hidróxido de sodio 50% (sosa cáustica), hidróxido de potasio","hPhrases":"H314, H290 (corrosivo para metales)","pPhrases":"P280, P303+P361+P353, P310 (llamar centro toxicología)","eppSummary":"Careta facial, guantes butilo o neopreno nivel 5–6, traje antifluido o delantal + botas de goma, filtro P3 si hay aerosol/derrame.","storageRule":"Separados ≥ 3 m de ácidos (evitar neutralización violenta con calor y proyección); contención 110%.","accentHex":"#c2410c"},{"code":"GHS06 / GHS08","name":"Tóxico Agudo y Sensibilizante","symbolName":"Calavera / Silueta con estrella","examples":"Metanol, isocianatos (endurecedor de poliuretano), plaguicidas","hPhrases":"H331 (tóxico por inhalación), H317, H334 (asma ocupacional)","pPhrases":"P260 (no respirar nieblas/vapores), P284 (protección respiratoria)","eppSummary":"Respirador con aire suministrado (línea de aire/AIRA) en aplicación de isocianatos, guantes laminados PE/EVOH o doble guante, mono Tipo 5/6 con capucha.","storageRule":"Estantería cerrada con acceso restringido bajo llave y registro estricto de ingresos/salidas.","accentHex":"#7c3aed"},{"code":"GHS03","name":"Oxidantes (Comburentes)","symbolName":"Llama sobre círculo","examples":"Peróxido de hidrógeno 50%, nitratos, permanganato","hPhrases":"H272 (puede agravar incendio), H302","pPhrases":"P220 (mantener alejado de ropa y combustibles), P280","eppSummary":"Guantes nitrilo limpios (nunca contaminados con solvente orgánico), gafas/careta, delantal compatible; prohibida ropa sintética contaminada.","storageRule":"Piso frío/fresco, mínimo 6 m o barrera física lejos de inflamables y materiales orgánicos/madera/trapos.","accentHex":"#d97706"},{"code":"GHS04","name":"Gases a Presión","symbolName":"Cilindro / Bomba","examples":"Nitrógeno, acetileno, oxígeno comprimido","hPhrases":"H280 (gas a presión; peligro de explosión al calentar), H220","pPhrases":"P410+P403 (proteger de luz solar, lugar ventilado)","eppSummary":"Guantes mecánicos térmicos o criogénicos (N₂), gafas de impacto, mandil de cuero; PROHIBIDO aceite o grasa con oxígeno (O₂).","storageRule":"Almacenamiento vertical encadenado con capuchón; combustibles (acetileno) a ≥ 6 m o muro cortafuego de oxidantes (O₂).","accentHex":"#0284c7"},{"code":"GHS07","name":"Nocivo / Irritante","symbolName":"Signo de exclamación","examples":"Detergentes industriales, resinas epoxi, cemento","hPhrases":"H315 (irritación cutánea), H317 (alergia piel), H319","pPhrases":"P264 (lavar manos), P280 (guantes y gafas)","eppSummary":"Guantes nitrilo (evita sensibilización irreversible / dermatitis ocupacional), gafas de seguridad, manga larga; crema barrera es complemento, NO sustituto.","storageRule":"Envase cerrado etiquetado SGA, bandeja de contención y buena ventilación.","accentHex":"#0f766e"},{"code":"GHS01 / GHS09","name":"Explosivos y Peligro Ambiental","symbolName":"Bomba explotando / Pez y árbol","examples":"Inestables (excluidos de bodega pinturas) · Biocidas y disolventes tóxicos acuáticos","hPhrases":"H200–H205 (explosivos) · H400/H410 (muy tóxico organismos acuáticos)","pPhrases":"P273 (evitar liberación al medio ambiente), P391 (recoger vertido)","eppSummary":"Para GHS09: contención obligatoria 110%, kit antiderrame y disposición de filtros/guantes usados como residuo peligroso.","storageRule":"Explosivos excluidos de bodegas convencionales; GHS09 en piso impermeable sin conexión a alcantarillado.","accentHex":"#475569"}],"SDS_SECTIONS":[{"number":1,"title":"Identificación del producto y proveedor","criticalForEpp":false,"summary":"Nombre comercial, uso recomendado y teléfonos de emergencia 24 h.","xyleneExample":"Xileno industrial grado pintura · Proveedor autorizado Ecuador."},{"number":2,"title":"Identificación de peligros","criticalForEpp":true,"summary":"Resumen ejecutivo del riesgo: pictogramas SGA, palabra de advertencia y frases H/P.","xyleneExample":"GHS02 Llama + GHS07/GHS08 · Peligro · H226, H312+H332, H315, H304."},{"number":3,"title":"Composición / información de componentes","criticalForEpp":false,"summary":"Sustancias químicas puras o mezclas con número CAS y rangos porcentuales.","xyleneExample":"Mezcla de isómeros de xileno (CAS 1330-20-7), > 98%."},{"number":4,"title":"Primeros auxilios","criticalForEpp":false,"summary":"Protocolos inmediatos por inhalación, piel, ojos (15 min lavado) e ingestión.","xyleneExample":"Trasladar a aire fresco; NO inducir vómito (riesgo de aspiración H304)."},{"number":5,"title":"Medidas de lucha contra incendios","criticalForEpp":true,"summary":"Agentes extintores permitidos y EPP especial de bomberos/brigada (AIRA).","xyleneExample":"Espuma resistente a alcohol, CO₂ o PQS; equipo autónomo para brigada."},{"number":6,"title":"Medidas ante derrames accidentales","criticalForEpp":true,"summary":"Contención, eliminación de ignición y EPP de respuesta (superior al normal).","xyleneExample":"Absorbente inerte antiestático, ventilación, traje antifluido y filtro A2 o aire suministrado."},{"number":7,"title":"Manipulación y almacenamiento","criticalForEpp":true,"summary":"Ventilación, puesta a tierra, incompatibilidades y temperatura de bodega.","xyleneExample":"Enlace equipotencial al decantar; almacenar < 30 °C lejos de oxidantes."},{"number":8,"title":"Controles de exposición y protección personal","criticalForEpp":true,"summary":"CORAZÓN DE LA SELECCIÓN: OEL/TLV/TWA/STEL y especificación exacta de EPP por zona.","xyleneExample":"OEL-TWA 100 ppm (434 mg/m³), STEL 150 ppm · Nitrilo 0.4 mm nivel 6 (>480 min EN 374) · Filtro A marrón hasta 10×OEL · Gafas laterales · Algodón antiestático · Botas S1/S3 antiestáticas."},{"number":9,"title":"Propiedades físicas y químicas","criticalForEpp":false,"summary":"Punto de inflamación, densidad de vapor, punto de ebullición y solubilidad.","xyleneExample":"Punto inflamación ~25 °C (Cat. 3), PE ~138 °C (> 65 °C → apto filtro A)."},{"number":10,"title":"Estabilidad y reactividad","criticalForEpp":false,"summary":"Condiciones a evitar, materiales incompatibles y productos de descomposición.","xyleneExample":"Incompatible con agentes oxidantes fuertes (peróxido, ácido nítrico)."},{"number":11,"title":"Información toxicológica","criticalForEpp":false,"summary":"Efectos agudos, crónicos, sensibilización respiratoria o dérmica y DL50.","xyleneExample":"Depresión del SNC, irritación dérmica/ocular; vigilar exposición dérmica acumulada."},{"number":12,"title":"Información ecológica","criticalForEpp":false,"summary":"Ecotoxicidad acuática, persistencia, bioacumulación y movilidad en suelo.","xyleneExample":"Nocivo para vida acuática; impedir ingreso a drenajes y cuerpos de agua."},{"number":13,"title":"Consideraciones de eliminación","criticalForEpp":false,"summary":"Gestión de envases vacíos, trapos impregnados y filtros usados como residuo peligroso.","xyleneExample":"Entregar a gestor ambiental calificado (filtros y guantes contaminados = residuo peligroso)."},{"number":14,"title":"Información sobre transporte","criticalForEpp":false,"summary":"Número ONU, clase de peligro de transporte y grupo de embalaje (Libro Naranja).","xyleneExample":"UN 1307 · Clase 3 (Líquido inflamable) · Grupo de embalaje III."},{"number":15,"title":"Información reglamentaria","criticalForEpp":false,"summary":"Normas nacionales e internacionales aplicables al producto.","xyleneExample":"SGA ONU, RTE INEN 078, NTE INEN 2266, DE 255 (Ecuador)."},{"number":16,"title":"Otras informaciones","criticalForEpp":false,"summary":"Fecha de emisión/revisión (alerta si > 5 años sin actualización) y abreviaturas.","xyleneExample":"Vigencia < 5 años; versión en español obligatoria en el punto de uso."}],"COMPATIBILITY_GROUPS":["Inflamables","Oxidantes","Ácidos","Bases","Tóxicos","Gases"],"COMPATIBILITY_MATRIX":{"Inflamables":{"Inflamables":{"status":"compatible","reason":"Pueden convivir en jaula antiexplosiva con contención 110% y ventilación forzada."},"Oxidantes":{"status":"incompatible","reason":"CRÍTICO: el oxidante alimenta el fuego; peróxido sobre solvente puede prender espontáneamente."},"Ácidos":{"status":"incompatible","reason":"SEPARAR (≥ 3 m o barrera): ácidos oxidantes/concentrados reaccionan violentamente con orgánicos."},"Bases":{"status":"precaucion","reason":"Separar con bandejas y distancia ≥ 3 m; incompatibles con ciertos ésteres y solventes."},"Tóxicos":{"status":"precaucion","reason":"Verificar SDS Sección 10; separar si el tóxico es oxidante o reactivo."},"Gases":{"status":"incompatible","reason":"SEPARAR: cilindros deben ir en zona vertical ventilada y gases oxidantes a ≥ 6 m."}},"Oxidantes":{"Inflamables":{"status":"incompatible","reason":"CRÍTICO: riesgo de incendio/explosión inmediata (hallazgo crítico en Química Cotopaxi)."},"Oxidantes":{"status":"compatible","reason":"Conviven en piso frío/fresco verificando que no haya peróxidos incompatibles con nitratos."},"Ácidos":{"status":"incompatible","reason":"SEPARAR: descomposición violenta y liberación de gases tóxicos o calor."},"Bases":{"status":"incompatible","reason":"SEPARAR: descomposición exotérmica de peróxidos en medio alcalino."},"Tóxicos":{"status":"precaucion","reason":"Separar con barrera física si el tóxico es combustible/orgánico."},"Gases":{"status":"incompatible","reason":"SEPARAR (≥ 6 m o muro cortafuego frente a gases combustibles como acetileno)."}},"Ácidos":{"Inflamables":{"status":"incompatible","reason":"SEPARAR: riesgo de ignición con ácidos fuertes y deterioro de envases."},"Oxidantes":{"status":"incompatible","reason":"SEPARAR: riesgo de liberación de gases corrosivos/tóxicos."},"Ácidos":{"status":"compatible","reason":"Conviven sobre bandeja resistente a ácidos; separar ácidos orgánicos de inorgánicos oxidantes."},"Bases":{"status":"incompatible","reason":"CRÍTICO: neutralización violenta con calor y proyección (hallazgo crítico en Cotopaxi)."},"Tóxicos":{"status":"incompatible","reason":"SEPARAR: ácidos con cianuros o hipoclorito liberan gases mortales (HCN / Cl₂)."},"Gases":{"status":"precaucion","reason":"Mantener separados para evitar corrosión de válvulas y cilindros metálicos."}},"Bases":{"Inflamables":{"status":"precaucion","reason":"Mantener en islas separadas ≥ 3 m con bandejas independientes."},"Oxidantes":{"status":"incompatible","reason":"SEPARAR: desestabilizan peróxidos y oxidantes."},"Ácidos":{"status":"incompatible","reason":"CRÍTICO: reacción exotérmica violenta; jamás almacenar sobre o junto a ácidos."},"Bases":{"status":"compatible","reason":"Conviven en zona de corrosivos básicos con dique del 110% y lavaojos < 10 s."},"Tóxicos":{"status":"precaucion","reason":"Almacenar en estanterías separadas con acceso restringido para tóxicos."},"Gases":{"status":"precaucion","reason":"Evitar corrosión de válvulas; mantener pasillo de separación."}},"Tóxicos":{"Inflamables":{"status":"precaucion","reason":"Solo si el tóxico también es inflamable y compatible en SDS; preferir gabinete cerrado."},"Oxidantes":{"status":"precaucion","reason":"Separar si el tóxico es orgánico/combustible (ej. metanol o isocianatos)."},"Ácidos":{"status":"incompatible","reason":"SEPARAR: riesgo de liberación de gases tóxicos por reacción ácida."},"Bases":{"status":"precaucion","reason":"Mantener estantería cerrada exclusiva de acceso restringido."},"Tóxicos":{"status":"compatible","reason":"Estantería cerrada bajo llave con control de inventario FEFO y bandejas."},"Gases":{"status":"precaucion","reason":"Separar físicamente; los gases tóxicos requieren ventilación forzada dedicada."}},"Gases":{"Inflamables":{"status":"incompatible","reason":"SEPARAR ≥ 6 m o muro cortafuego entre cilindros oxidantes y líquidos inflamables."},"Oxidantes":{"status":"incompatible","reason":"SEPARAR ≥ 6 m: acetileno/hidrógeno jamás junto a oxígeno ni oxidantes."},"Ácidos":{"status":"precaucion","reason":"Evitar vapores ácidos que corroan válvulas y cuerpos de cilindros."},"Bases":{"status":"precaucion","reason":"Mantener en jaula exterior ventilada y encadenada."},"Tóxicos":{"status":"precaucion","reason":"Separar zonas y garantizar ventilación natural/forzada continua."},"Gases":{"status":"compatible","reason":"Solo compatibles entre sí (inertes juntos; combustibles separados ≥ 6 m de oxígeno)."}}},"BODEGA_STANDARDS":[{"metric":"110%","label":"Contención secundaria","detail":"Bandeja o dique impermeable del mayor envase (tambor 200 L → dique 220 L)."},{"metric":"< 30 °C","label":"Control térmico interior","detail":"Lejos de radiación solar y calor para evitar sobrepresión de inflamables y gases."},{"metric":"≤ 3.0 m","label":"Altura máx. de apilamiento","detail":"Envases pesados abajo, sin obstruir rociadores y etiqueta SGA visible al pasillo."},{"metric":"< 10 s","label":"Ducha y lavaojos","detail":"Ruta libre de obstáculos desde corrosivos; capacidad mínima 15 min de irrigación."},{"metric":"15 m","label":"Distancia máx. a extintores","detail":"PQS/CO₂ señalizados y despejados; pasillo principal ≥ 3.20 m y secundario ≥ 0.90 m."},{"metric":"25 kg","label":"Límite manual OIT (C.127)","detail":"Máximo individual habitual; tambor 200 L siempre con carro con freno, grúa o montacargas."}],"HIERARCHY_CONTROLS":[{"level":1,"name":"1. Eliminación","efficacy":"Eficacia ~100%","dependence":"Independiente de la conducta","description":"Retirar físicamente la sustancia peligrosa del proceso productivo.","example":"Rediseñar la limpieza de piezas para no utilizar solvente orgánico.","accentHex":"#059669"},{"level":2,"name":"2. Sustitución","efficacy":"Eficacia Alta","dependence":"Muy baja dependencia conductual","description":"Reemplazar el agente nocivo por otro de menor peligrosidad intrínseca.","example":"Sustituir pinturas con xileno por formulaciones base agua o desengrasantes acuosos (proyecto estratégico post-EPP en Cotopaxi).","accentHex":"#0d9488"},{"level":3,"name":"3. Controles de Ingeniería","efficacy":"Eficacia Alta (Colectiva)","dependence":"Protege a todos automáticamente","description":"Aislar el peligro de las personas mediante diseño físico y barreras colectivas.","example":"Extracción localizada sobre mesa de decantado, dosificadores automáticos cerrados, bandejas 110%, duchas y lavaojos.","accentHex":"#2563eb"},{"level":4,"name":"4. Controles Administrativos","efficacy":"Eficacia Media","dependence":"Dependiente de supervisión","description":"Cambiar la forma en que las personas trabajan para reducir tiempo o probabilidad de exposición.","example":"Procedimientos de trasvase, rotación de puestos, permisos de trabajo, señalización SGA, FEFO y capacitación.","accentHex":"#d97706"},{"level":5,"name":"5. EPP (Última Barrera)","efficacy":"Eficacia Limitada (Individual)","dependence":"Máxima dependencia conductual","description":"Barrera personal obligatoria para gestionar el riesgo residual. No elimina el peligro del ambiente; exige ajuste, mantenimiento y uso correcto.","example":"Media máscara A2 con fit test, guantes de nitrilo EN 374, careta facial y algodón antiestático.","accentHex":"#dc2626"}],"RESPIRATOR_FILTERS":[{"code":"A","colorName":"Marrón","colorHex":"#78350f","textHex":"#ffffff","protectsAgainst":"Vapores orgánicos (PE > 65 °C)","examples":"Xileno, tolueno, acetato de etilo, thinner"},{"code":"B","colorName":"Gris","colorHex":"#64748b","textHex":"#ffffff","protectsAgainst":"Gases y vapores inorgánicos","examples":"Cloro (Cl₂), ácido sulfhídrico (H₂S), cianuro"},{"code":"E","colorName":"Amarillo","colorHex":"#eab308","textHex":"#0f172a","protectsAgainst":"Dióxido de azufre y gases ácidos","examples":"SO₂, neblina/vapor de ácido clorhídrico (HCl)"},{"code":"K","colorName":"Verde","colorHex":"#15803d","textHex":"#ffffff","protectsAgainst":"Amoníaco y derivados orgánicos","examples":"Amoníaco (NH₃), aminas industriales"},{"code":"P1 / P2 / P3","colorName":"Blanco","colorHex":"#f1f5f9","textHex":"#0f172a","protectsAgainst":"Partículas sólidas y aerosoles (P3 = 99.95%)","examples":"Polvos de pigmentos, molienda, cemento"},{"code":"AX / A2P3","colorName":"Combinado","colorHex":"#4f46e5","textHex":"#ffffff","protectsAgainst":"Baja ebullición (AX) o niebla + vapor (A2P3)","examples":"Aplicación con pistola donde coexisten aerosol y vapor"}],"RESPIRATORY_LADDER":[{"range":"≤ 0.1 × OEL","equipment":"Ventilación general adecuada","condition":"Sin respirador si la atmósfera es estable y verificada."},{"range":"Hasta 10 × OEL","equipment":"Media máscara + filtro específico (con fit test)","condition":"Requiere prueba de ajuste anual y zona de sellado sin barba."},{"range":"Hasta 50 × OEL","equipment":"Máscara completa o equipo motorizado (PAPR)","condition":"PAPR con capucha es la alternativa técnica para usuarios con barba."},{"range":"> 50 × OEL / IDLH / Isocianatos","equipment":"Aire suministrado (línea de aire o AIRA autónomo)","condition":"Obligatorio en espacios confinados, O₂ < 19.5% o agentes sin aviso odorífico fiable."}],"GLOVE_MATERIALS":[{"material":"Nitrilo (≥ 0.4 mm)","bestFor":"Disolventes aromáticos (xileno, tolueno), aceites, grasas, detergentes","avoidFor":"Cetonas (acetona, MEK) e isocianatos en inmersión","en374Notes":"Nivel 4+ (decantado) a 6 (>480 min); desechable <0.2 mm solo barrera breve.","recommendedLevel":"EN 374-J (Nivel 4–6)"},{"material":"Neopreno","bestFor":"Ácidos y bases diluidos/moderados (HCl 32%, sosa), freones, alcoholes","avoidFor":"Aromáticos clorados concentrados y cetonas fuertes","en374Notes":"Buena resistencia química y térmica moderada en trasvase de corrosivos.","recommendedLevel":"EN 374-K (Nivel 5–6)"},{"material":"Butilo","bestFor":"Cetonas (acetona, MEK), ésteres, ácidos y bases concentrados","avoidFor":"Hidrocarburos alifáticos y aromáticos (tolueno/xileno)","en374Notes":"Barrera de referencia en derrames de sosa 50% e inmersión en cetonas.","recommendedLevel":"EN 374 (Nivel 6)"},{"material":"PVC","bestFor":"Ácidos y bases fuertes en solución acuosa; alta resistencia mecánica","avoidFor":"Disolventes orgánicos (se endurece y permea rápido)","en374Notes":"Económico para soluciones acuosas corrosivas; nunca usar con thinner.","recommendedLevel":"EN 374-K (Nivel 5+)"},{"material":"Laminado (PE/EVOH)","bestFor":"Isocianatos (poliuretano) y mezclas químicas complejas de amplio espectro","avoidFor":"Manipulación mecánica abrasiva sin sobreguante","en374Notes":"Usar con doble guante (sobre-guante de nitrilo para destreza mecánica).","recommendedLevel":"Barrera multicapa"},{"material":"Viton / Fluorocaucho","bestFor":"Aromáticos clorados y solventes concentrados críticos","avoidFor":"Cetonas y ésteres (alto costo; uso especializado)","en374Notes":"Reservado a exposiciones de alta agresividad donde falla el nitrilo.","recommendedLevel":"Uso especializado"}],"SUBSTANCE_EPP_PROFILES":[{"id":"hcl-32","task":"Decantar ácido clorhídrico 32%","substance":"Ácido clorhídrico (HCl 32%)","sgaClass":"Corrosivo ácido (GHS05 · H314, H335)","oelReference":"Ceiling 2 ppm (ACGIH)","eyesFace":"Careta facial obligatoria (cubre cara y cuello) sobre gafas EN 166 / Z87.1","hands":"Neopreno o PVC nivel 5+ (EN 374-K)","body":"Delantal + mangas resistentes a ácidos","respiratory":"Media máscara con filtro E (amarillo) si hay niebla o vapor ácido","feetHearing":"Bota de goma caña alta sobre el pantalón (EN ISO 20345 S3/S5)","criticalWarning":"Regla de aula: quien decanta corrosivo usa careta; lavaojos a < 10 segundos."},{"id":"xileno-thinner","task":"Envasar xileno / thinner","substance":"Xileno / Tolueno / Thinner","sgaClass":"Inflamable (GHS02 · H225/H226, H304, H336)","oelReference":"Xileno TWA 100 ppm (434 mg/m³) · Tolueno 20 ppm (75 mg/m³)","eyesFace":"Gafas con protección lateral certificadas EN 166 / ANSI Z87.1","hands":"Nitrilo 0.4 mm nivel 4+ (EN 374-J; > 480 min en inmersión)","body":"Ropa de algodón antiestático + delantal (PROHIBIDO nylon/poliéster)","respiratory":"Media máscara con filtro A2 (marrón) + fit test; cambio cada 2.2 h efectivas a 100 ppm","feetHearing":"Botas dieléctricas/antiestáticas puntera S1/S3 (disipan estática)","criticalWarning":"Nunca usar filtro P (partículas) para vapores ni guante de látex/PVC."},{"id":"poliuretano-iso","task":"Aplicar poliuretano (isocianatos)","substance":"Endurecedor de poliuretano (Isocianatos)","sgaClass":"Tóxico agudo / Sensibilizante (GHS06/08 · H331, H317, H334)","oelReference":"Sensibilizante respiratorio irreversible (umbral de olor > TLV)","eyesFace":"Gafas herméticas + capuz integrado (protege cabello y cuello de niebla)","hands":"Guante laminado (PE/EVOH) o sistema de doble guante","body":"Mono desechable Tipo 5/6 (EN 13982/13034) con capucha","respiratory":"Aire suministrado (línea de aire continuo) — OBLIGATORIO","feetHearing":"Botas S3 antiestáticas; ducha obligatoria al cierre de turno","criticalWarning":"PROHIBIDO filtro de carbón A: el isocianato lo atraviesa sin aviso odorífico fiable y causa asma de por vida."},{"id":"pigmentos-polvo","task":"Moler pigmentos (polvo)","substance":"Pigmentos minerales / Carbonato (polvos finos)","sgaClass":"Nocivo / Irritante (GHS07 · polvos respirables)","oelReference":"Partículas inhalables/respirables + ruido > 100 dB(A) en molienda","eyesFace":"Gafas cerradas o con protección lateral contra polvo (EN 166)","hands":"Nitrilo desechable (y guante mecánico con puño para sacos ≤ 25 kg)","body":"Manga larga + cofia (cabello siempre sujeto)","respiratory":"Media máscara con filtro P3 (blanco, 99.95%) o P2 según concentración","feetHearing":"Botas S1 + doble protección auditiva (tapones silicona lavable + orejeras si > 100 dB)","criticalWarning":"Tapones de silicona lavable resisten niebla/polvo mejor que espumas desechables."},{"id":"derrame-sosa","task":"Limpiar derrame de sosa 50%","substance":"Hidróxido de sodio 50% (Sosa cáustica)","sgaClass":"Corrosivo base (GHS05 · H314, H290)","oelReference":"Ceiling 2 mg/m³ (aerosoles alcalinos)","eyesFace":"Careta facial completa sobre gafas herméticas","hands":"Butilo o neopreno nivel 6 (> 480 min EN 374)","body":"Traje antifluido de respuesta a derrames (Tipos 3–4 o delantal reforzado)","respiratory":"Media máscara P3 si existe generación de aerosol durante limpieza","feetHearing":"Bota de goma química caña alta con pantalón por fuera de la caña","criticalWarning":"Usar kit antiderrame con neutralizante específico; jamás mezclar con ácidos concentrados."},{"id":"cilindros-acetileno","task":"Bodeguear cilindros de acetileno / N₂ / O₂","substance":"Acetileno / Nitrógeno / Oxígeno comprimido","sgaClass":"Gases a presión (GHS04 · H280, H220)","oelReference":"Riesgo mecánico (proyección válvula), asfixia (N₂) e incendio (acetileno/O₂)","eyesFace":"Gafas de seguridad contra impacto (EN 166 / ANSI Z87.1)","hands":"Guantes de mecánico térmicos (criogénicos para N₂ líquido)","body":"Mandil de cuero o ropa de trabajo ignífuga (NTE INEN 744)","respiratory":"No requerida en bodega abierta/ventilada (vigilar desplazamiento O₂)","feetHearing":"Botas con puntera de seguridad S1/S3 obligatoria por caída de cilindro","criticalWarning":"PROHIBIDO manipular oxígeno con guantes o herramientas con grasa/aceite; almacenar vertical y encadenado."},{"id":"despacho-pintura","task":"Despachar pintura acabada","substance":"Envases cerrados de pintura base agua/solvente","sgaClass":"Riesgo residual bajo en envase cerrado (control de fugas)","oelReference":"Regla OIT 25 kg en manipulación manual; tambor 200 kg en carro","eyesFace":"Gafas de seguridad de reposición","hands":"Nitrilo desechable (o guante mecánico en manipulación de cajas/pallets)","body":"Uniforme estándar de manga larga y chaleco reflectivo en patio","respiratory":"No requerida (salvo rotura de envase: activar protocolo de derrame)","feetHearing":"Botas con puntera de seguridad S1 antideslizantes","criticalWarning":"Verificar fijación del tambor, freno del carro, etiquetas legibles y documentación de transporte."}],"SEVEN_STEP_CASCADE":["1. Leer la etiqueta SGA y la SDS (Sección 2 y Sección 8)","2. Identificar la clase de peligro (inflamable, corrosivo, tóxico, oxidante, gas, nocivo)","3. Evaluar la tarea (decantar, aplicar, limpiar, transportar, emergencia)","4. Medir o estimar la exposición frente al OEL/TLV (decide nivel respiratorio)","5. Verificar compatibilidad química del material (EN 374 permeación, filtros A/B/E/K/P)","6. Confirmar certificación (NTE INEN / EN / ANSI) y ejecutar prueba de ajuste (fit test)","7. Capacitar, registrar entrega (DE 255), inspeccionar, recambiar y medir en tablero"],"COTOPAXI_EXPEDIENTE":{"company":"Química Cotopaxi S.A.","city":"Quito, Ecuador","sector":"Manufactura de pinturas y recubrimientos (base solvente y base agua)","totalWorkers":120,"staffBreakdown":"38 producción · 14 bodega y despacho · 12 laboratorio · 56 administración/ventas","substancesTotal":38,"substancesBreakdown":[{"label":"Inflamables (GHS02)","count":16,"pct":42.1,"color":"#dc2626"},{"label":"Corrosivos (GHS05)","count":7,"pct":18.4,"color":"#b45309"},{"label":"Tóxicos (GHS06/08)","count":6,"pct":15.8,"color":"#7c3aed"},{"label":"Misceláneos inertes","count":4,"pct":10.5,"color":"#64748b"},{"label":"Oxidantes (GHS03)","count":3,"pct":7.9,"color":"#d97706"},{"label":"Gases a presión (GHS04)","count":2,"pct":5.3,"color":"#0284c7"}],"segregationCorrect":26,"segregationPct":68.4,"sdsValid":33,"hh2025":270720,"accidents2025":3,"lostDays2025":47,"lostDaysTrend":[{"year":2023,"days":61},{"year":2024,"days":55},{"year":2025,"days":47}],"if2025":2.22,"ig2025":34.72,"minorInjuries":"5 dermatitis ocupacionales + 1 quemadura química","usageObserved":{"compliant":147,"total":240,"globalPct":61.3,"bodegaPct":54.2,"moliendaPct":62.5,"envasadoPct":65.8},"selectionTest":{"n":105,"beforePass":61,"beforePct":58.1,"afterPass":97,"afterPct":92.4},"fitTestsDone":0,"fitTestsRequired":22,"annualBudgetUsd":48000,"budgetDetail":{"epp":26400,"training":8000,"matrixFitTest":6000,"dashboard":7600}},"COTOPAXI_BRANCH_DIAGNOSIS":[{"branch":"1. Clasificar","finding":"Envases recibidos con etiqueta original en inglés; 2 sustancias reetiquetadas a mano.","consequence":"El trabajador no lee el peligro: la selección técnica de EPP no puede empezar.","defaultStatus":"Crítico"},{"branch":"2. Conocer la SDS","finding":"33/38 SDS disponibles (2 solo en inglés, 3 vencidas > 8 años); Sección 8 sin traducir a matriz.","consequence":"El EPP se elige por costumbre y analogía, no por la Sección 8 del producto.","defaultStatus":"Deficiente"},{"branch":"3. Almacenar","finding":"Segregación 26/38 (68.4%); peróxido de hidrógeno junto a thinner; sosa junto a ácidos; 6 envases sin bandeja.","consequence":"Riesgo de reacción violenta/incendio que expone a toda la bodega.","defaultStatus":"Crítico"},{"branch":"4. Transportar / Manipular","finding":"Carro porta-tambores sin freno en rampa de despacho; sin rutas señalizadas; kit a 80 m.","consequence":"Derrames en tránsito (40 L thinner) y manipulación manual prohibida de tambores de 200 kg.","defaultStatus":"Deficiente"},{"branch":"5. Seleccionar EPP","finding":"Guantes de «química» genéricos; filtros P usados contra vapores orgánicos; 0/22 fit tests.","consequence":"Permeación invisible y fuga facial: el EPP presente cuesta como protección pero protege como ausencia.","defaultStatus":"Crítico"},{"branch":"6. Programa","finding":"Sin matriz por puesto; entrega sin registro firmado (DE 255); sin recambio por vida útil.","consequence":"Uso observado 61.3% (bodega 54.2%), test selección 58.1% y 5 dermatitis + 1 quemadura repetitivas.","defaultStatus":"Crítico"}],"COTOPAXI_DASHBOARD_TABLE":[{"indicator":"Segregación conforme","measures":"Posiciones correctas / total en bodega (38)","frequency":"Mensual","alertThreshold":"< 90%","target12m":"100%","baseline":"68.4% (26/38)"},{"indicator":"SDS vigente en punto de uso","measures":"SDS en español disponibles y < 5 años","frequency":"Trimestral","alertThreshold":"Cualquier faltante","target12m":"38 / 38","baseline":"33 / 38"},{"indicator":"Uso correcto observado","measures":"240 obs. (60/mes, 20 por zona) con checklist","frequency":"Mensual","alertThreshold":"< 80% en una zona","target12m":"≥ 90%","baseline":"61.3% (147/240)"},{"indicator":"Fit test vigente","measures":"Usuarios de respirador de ajuste facial con prueba","frequency":"Anual + al cambio","alertThreshold":"Cualquier vencido","target12m":"22 / 22","baseline":"0 / 22"},{"indicator":"Test de selección de EPP","measures":"Aprobación ≥ 80% en operativos (n = 105)","frequency":"Semestral","alertThreshold":"< 75%","target12m":"≥ 90%","baseline":"58.1% → 92.4%"},{"indicator":"Recambio en plazo","measures":"Ítems cambiados según vida útil (ej. 2.2 h filtro)","frequency":"Mensual","alertThreshold":"< 95%","target12m":"≥ 98%","baseline":"Sin control"},{"indicator":"IF / IG (Res. CD 513)","measures":"Índice de frecuencia y gravedad (base 200,000 HH)","frequency":"Mensual","alertThreshold":"Tendencia 3 m al alza","target12m":"IF ≤ 1.0 (24 m)","baseline":"IF 2.22 · IG 34.72"},{"indicator":"Días de carga","measures":"Días perdidos por accidente laboral al año","frequency":"Mensual","alertThreshold":"> 4/mes o estancado","target12m":"< 35 / año","baseline":"47 días (2025)"}],"PLAN_12_MONTHS":[{"period":"M1 – M2","title":"Inventario y Matriz de EPP por Puesto","branch":"Ramas 1 y 2","milestone":"38/38 SDS en español (< 5 años), etiquetas SGA y matriz de 14 puestos.","indicator":"SDS vigente 38/38"},{"period":"M3 – M4","title":"Bodega: Reubicación por Compatibilidad","branch":"Ramas 3 y 4","milestone":"Separar peróxido de thinner y sosa de ácidos, bandejas 110%, ventilación, FEFO, kit antiderrame y carros con freno.","indicator":"Segregación 100%"},{"period":"M5 – M6","title":"Certificación EPP y Prueba de Ajuste (Fit Test)","branch":"Rama 5","milestone":"Reemplazo de guantes genéricos por EN 374, filtros A/E/P3, aire suministrado poliuretano y 22/22 fit tests.","indicator":"Fit test 22/22"},{"period":"M7 – M8","title":"Capacitación por Peligro y Regla de Recambio","branch":"Ramas 5 y 6","milestone":"Entrenamiento práctico en cascada de 7 pasos y cambio de cartucho xileno cada 2.2 h efectivas.","indicator":"Test ≥ 90% · Recambio ≥ 98%"},{"period":"M9 – M10","title":"Tablero Mensual de Uso Observado y Auditoría","branch":"Rama 6","milestone":"60 observaciones/mes (20 bodega, 20 molienda, 20 envasado) y auditoría interna de segregación.","indicator":"Uso observado ≥ 90%"},{"period":"M11 – M12","title":"Evaluación Final, Auditoría Cliente y Sustitución","branch":"Todas + Jerarquía","milestone":"Re-evaluación IF/IG, cierre auditoría cliente mes 12 y formulación de proyecto de sustitución a base agua.","indicator":"Días carga < 35 · Auditoría aprobada"}],"COTOPAXI_RUBRIC_100":[{"id":"resumen","section":"1. Resumen ejecutivo","expected":"Media página: diagnóstico en una frase, tres palancas prioritarias y retorno esperado (ROI).","maxPoints":10},{"id":"diagnostico","section":"2. Diagnóstico por ramas","expected":"Calificación con evidencia (tablas 10.1–10.2) en las 6 ramas y priorización argumentada (segregación + matriz primero).","maxPoints":15},{"id":"matriz-epp","section":"3. Matriz de EPP (3 puestos críticos)","expected":"Bodeguero, molinero y aplicador de poliuretano: sustancia → clase SGA → tarea → EPP por zona con material y norma coherente con SDS Sección 8.","maxPoints":25},{"id":"calculos","section":"4. Cálculos verificados","expected":"IF/IG (2.22 / 34.72), vida útil cartucho xileno (4.5 h → 2.2 h), conversión tolueno (75 mg/m³), uso correcto (61.3%) y ROI 3 escenarios con discusión de supuestos.","maxPoints":15},{"id":"plan-tablero","section":"5. Plan 12 meses con hitos y tablero","expected":"Intervenciones M1–M12 ligadas a cada rama, hito verificable a 3/6/9/12 meses, responsable e indicador con umbral.","maxPoints":15},{"id":"normativo","section":"6. Verificación normativa Ecuador","expected":"Brechas con artículo exacto: DE 255 (2024), Res. CD 513 IESS, RTE INEN 078, NTE INEN 2266 y Ley de Tránsito arts. 47–52.","maxPoints":10},{"id":"defensa","section":"7. Presentación y defensa gerencial","expected":"Claridad ejecutiva (10 min); responde con rigor técnico y plantea sustitución de solventes como siguiente proyecto rentable.","maxPoints":10}],"GLOSSARY_24":[{"term":"Sustancia peligrosa","category":"Fundamentos y SGA","definition":"Toda sustancia que por sus propiedades físicas, químicas o toxicológicas puede dañar personas, bienes o ambiente en producción, manejo, transporte, almacenamiento o uso."},{"term":"Peligro (hazard)","category":"Fundamentos y SGA","definition":"Propiedad intrínseca de la sustancia de causar daño; existe independientemente de la exposición."},{"term":"Riesgo (risk)","category":"Fundamentos y SGA","definition":"Probabilidad de que el peligro se materialice en una circunstancia concreta de exposición."},{"term":"SGA / GHS","category":"Fundamentos y SGA","definition":"Sistema Globalmente Armonizado de clasificación y etiquetado de productos químicos (ONU): criterios, pictogramas, palabras de advertencia y frases H/P unificados."},{"term":"Pictograma SGA","category":"Fundamentos y SGA","definition":"Rombo rojo con símbolo negro que comunica la clase de peligro (llama, corrosión, calavera, llama sobre círculo, bomba, etc.)."},{"term":"Frases H / P","category":"Fundamentos y SGA","definition":"Indicaciones de peligro (H) y consejos de prudencia (P) estandarizados de la etiqueta SGA."},{"term":"SDS (Hoja de Datos de Seguridad)","category":"Fundamentos y SGA","definition":"Documento de 16 secciones con la información completa del peligro; su Sección 8 dicta el EPP exacto del producto."},{"term":"OEL / TLV / TWA / STEL","category":"Gestión y Métricas","definition":"Límites de exposición ocupacional: media ponderada en 8 h (TWA) y corto plazo 15 min (STEL); ancla cuantitativa del nivel respiratorio."},{"term":"IDLH","category":"EPP y Certificación","definition":"Atmósfera inmediatamente peligrosa para la vida o la salud: exige aire suministrado (autónomo AIRA o línea de aire)."},{"term":"Punto de inflamación","category":"Fundamentos y SGA","definition":"Temperatura mínima a la que un líquido desprende vapores suficientes para encender; define las categorías de inflamable (≤ 60 °C)."},{"term":"Segregación","category":"Almacenamiento y Transporte","definition":"Almacenamiento separado de sustancias incompatibles (oxidantes–inflamables, ácidos–bases) por distancia o barrera física."},{"term":"Contención (110%)","category":"Almacenamiento y Transporte","definition":"Bandeja o dique impermeable capaz de retener el 110% del volumen del mayor envase de la posición (220 L para tambor de 200 L)."},{"term":"FEFO","category":"Almacenamiento y Transporte","definition":"Primero en expirar, primero en salir: rotación de inventario que evita productos vencidos o inestables en bodega."},{"term":"Jerarquía de controles","category":"Gestión y Métricas","definition":"Orden de eficacia: eliminación, sustitución, ingeniería, administrativos y EPP —la barrera personal es siempre la última—."},{"term":"EPP","category":"EPP y Certificación","definition":"Equipo de Protección Personal (DE 255): implemento de uso individual que protege de uno o varios riesgos; personal, individual y dependiente de la conducta."},{"term":"Permeación","category":"EPP y Certificación","definition":"Paso del químico a través del material intacto del guante a nivel molecular, sin daño visible; se certifica por tiempos en la EN 374."},{"term":"Degradación","category":"EPP y Certificación","definition":"Daño físico visible del material del EPP causado por el agente químico (hinchazón, rigidez, ablandamiento o rotura)."},{"term":"EN 374 / NTE INEN-EN 374","category":"EPP y Certificación","definition":"Norma de guantes contra productos químicos: declara códigos de ensayo y niveles de permeación del 1 (>10 min) al 6 (>480 min)."},{"term":"Filtro A / B / E / K / P","category":"EPP y Certificación","definition":"Código de color europeo (EN 143/371): A marrón (vapores orgánicos), B gris (inorgánicos), E amarillo (SO₂/HCl), K verde (amoníaco), P blanco (partículas P1–P3)."},{"term":"Prueba de ajuste (fit test)","category":"EPP y Certificación","definition":"Verificación cualitativa o cuantitativa del sellado facial de un respirador, obligatoria antes del primer uso y de forma anual."},{"term":"Factor de protección","category":"EPP y Certificación","definition":"Reducción de concentración dentro del equipo frente al ambiente; define la escalera respiratoria (media máscara → completa → PAPR → aire suministrado)."},{"term":"Kit antiderrame","category":"Almacenamiento y Transporte","definition":"Set de absorbentes, neutralizante según familia química, bolsas y EPP de respuesta ubicado en punto conocido y señalizado."},{"term":"Número ONU / paneles naranjas","category":"Almacenamiento y Transporte","definition":"Identificación reglamentaria de mercancía peligrosa en transporte: cuatro dígitos ONU y número de peligro (Ley de Tránsito, RTE INEN 078)."},{"term":"Costo iceberg","category":"Gestión y Métricas","definition":"Costo real del accidente: suma del costo directo (médico, indemnización) más el oculto (investigación, reemplazo, producción perdida ≈ ×2.5)."}],"QUIZ_8_MCQS":[{"id":1,"question":"El primer paso para seleccionar el EPP de una sustancia es:","options":[{"key":"A","text":"Pedir el catálogo del proveedor."},{"key":"B","text":"Leer su etiqueta SGA y la Sección 8 de su SDS."},{"key":"C","text":"Copiar el EPP del puesto vecino."},{"key":"D","text":"Elegir el equipo más cómodo."}],"correctKey":"B","justification":"La selección empieza siempre en la sustancia: etiqueta SGA y Sección 8 de la SDS dictan el EPP exacto."},{"id":2,"question":"El pictograma de la llama (GHS02) sobre un tambor de thinner exige, entre otros:","options":[{"key":"A","text":"Guantes de látex y mascarilla P1."},{"key":"B","text":"Ropa antiestática de algodón y respirador con filtro A."},{"key":"C","text":"Careta y guantes de butilo."},{"key":"D","text":"Solo gafas de seguridad."}],"correctKey":"B","justification":"Inflamable (GHS02): algodón antiestático (prohibido sintético) y filtro A marrón para vapores orgánicos."},{"id":3,"question":"Para decantar ácido clorhídrico 32% a un recipiente menor, la protección facial correcta es:","options":[{"key":"A","text":"Gafas de montura universal."},{"key":"B","text":"Lentes de contacto con gafas."},{"key":"C","text":"Careta facial."},{"key":"D","text":"Ninguna, con ventilación basta."}],"correctKey":"C","justification":"El decantado de corrosivos genera proyecciones: la careta facial cubre cara y cuello, mientras la gafa sola no."},{"id":4,"question":"El guante adecuado para inmersión prolongada en acetona (cetona) es de:","options":[{"key":"A","text":"Nitrilo delgado."},{"key":"B","text":"PVC."},{"key":"C","text":"Butilo."},{"key":"D","text":"Látex."}],"correctKey":"C","justification":"Para cetonas (acetona, MEK), el butilo es la barrera de referencia; el nitrilo delgado y el PVC fallan por permeación rápida."},{"id":5,"question":"Un trabajador con barba que debe usar respirador de media máscara:","options":[{"key":"A","text":"Puede usarlo si aprieta bien la banda."},{"key":"B","text":"Debe afeitarse la zona de sellado o recibir un equipo que no dependa del sellado facial (capucha motorizada)."},{"key":"C","text":"Debe usar doble filtro."},{"key":"D","text":"Puede usar mascarilla quirúrgica encima."}],"correctKey":"B","justification":"El vello facial rompe el sellado provocando fuga inmediata; la alternativa técnica es un equipo sin sellado facial (PAPR con capucha)."},{"id":6,"question":"Según la jerarquía de controles, el EPP:","options":[{"key":"A","text":"Es la primera opción por ser personal."},{"key":"B","text":"Es la última barrera, después de eliminar, sustituir, ingeniería y administrativos."},{"key":"C","text":"Equivale a un control de ingeniería."},{"key":"D","text":"Solo se usa en emergencias."}],"correctKey":"B","justification":"En la jerarquía NIOSH / ISO 45001 / DE 255, el EPP es la última barrera, obligatoria únicamente donde persiste riesgo residual."},{"id":7,"question":"El filtro de carbón para vapores orgánicos del envasado de xileno (100 ppm, cartucho 35 g):","options":[{"key":"A","text":"Dura hasta que huele el solvente dentro."},{"key":"B","text":"Dura ≈ 4.5 h teóricas y se cambia a las 2.2 h con factor de seguridad."},{"key":"C","text":"Es permanente si se guarda en bolsa."},{"key":"D","text":"Sirve también para la niebla de pintura."}],"correctKey":"B","justification":"t = 3,500 mg / (30 L/min × 0.434 mg/L) ≈ 269 min ≈ 4.5 h teóricas; con FS = 2 (humedad 80% Quito) → 2.2 h de uso efectivo."},{"id":8,"question":"En la bodega, el peróxido de hidrógeno (oxidante) debe almacenarse:","options":[{"key":"A","text":"Junto a los disolventes inflamables."},{"key":"B","text":"Lejos de inflamables y materiales orgánicos."},{"key":"C","text":"Junto al ácido clorhídrico."},{"key":"D","text":"En cualquier estante con bandeja."}],"correctKey":"B","justification":"El oxidante (GHS03) aviva incendios y reacciona violentamente con inflamables, trapos, madera o guantes contaminados."}],"ESSAY_4_PROMPTS":[{"id":9,"title":"Pregunta 9 · Matriz de EPP del Aplicador de Poliuretano (Isocianatos)","prompt":"Construya la fila de la matriz de EPP del aplicador de poliuretano (isocianatos) y justifique cada ítem con la clase SGA y la Sección 8 de la SDS.","modelAnswer":"Sustancia: endurecedor de poliuretano (isocianatos) · Clase SGA: GHS06/GHS08 (H331 tóxico inhalación, H317 alergia piel, H334 sensibilización respiratoria irreversible). Respiratoria: aire suministrado (línea de aire) obligatorio porque el carbón activado no retiene fiablemente isocianatos ni hay aviso odorífico seguro. Manos: guante laminado PE/EVOH o doble guante (barrera química + destreza). Ojos/cara: gafas herméticas + capuz. Cuerpo/pies: mono Tipo 5/6 con capucha (EN 13982/13034) y botas S3 antiestáticas.","keyChecklist":["GHS06/08 y H334","Aire suministrado (NO filtro A)","Guante laminado PE/EVOH","Mono Tipo 5/6 + capuz","Botas S3 antiestáticas"]},{"id":10,"title":"Pregunta 10 · Permeación vs. Degradación (Nitrilo expuesto a MEK)","prompt":"Explique permeación vs. degradación con el ejemplo del guante de nitrilo expuesto a MEK (metiletilcetona), y derive la regla de recambio.","modelAnswer":"Degradación es el daño físico visible del elastómero (hinchazón, ablandamiento, rigidez o rotura). Permeación es el paso silencioso del químico a nivel molecular a través del guante intacto sin señal visible. Al exponer nitrilo a MEK (una cetona), la permeación ocurre en pocos minutos aunque el guante aparente estar íntegro; por ello para cetonas debe usarse butilo (EN 374 nivel 6) y la regla de recambio exige sustituir por tiempo de permeación certificado (nunca esperar a ver daño ni sentir humedad) y destruir el guante retirado.","keyChecklist":["Definición de degradación visible","Definición de permeación molecular invisible","Fallo del nitrilo frente a cetonas (MEK)","Butilo como material correcto","Regla de recambio por tiempo EN 374"]},{"id":11,"title":"Pregunta 11 · Cálculo de Vida Útil de Cartucho con Tolueno (50 ppm)","prompt":"Calcule la vida útil de un cartucho de 35 g expuesto a 50 ppm de tolueno (PM = 92.1) con Q = 30 L/min y f = 0.10; aplique factor de seguridad 2 y redacte la política de cambio.","modelAnswer":"Paso 1: Masa retenible = W × f = 35 g × 0.10 = 3.5 g = 3,500 mg. Paso 2: Conversión C = 50 ppm × 92.1 / 24.45 = 188.34 mg/m³ = 0.1883 mg/L. Paso 3: t teórico = 3,500 / (30 × 0.18834) = 619.4 min ≈ 10.32 horas teóricas. Paso 4: Con factor de seguridad FS = 2 (humedad y mezclas) → t efectivo = 10.32 / 2 = 5.16 horas (~5.2 h). Política operativa: reemplazar el cartucho cada media jornada extendida o al completar 5 horas de uso efectivo (máximo al fin del turno, sellado en bolsa hermética durante pausas y descartado como residuo peligroso).","keyChecklist":["m = 3,500 mg","C = 188.3 mg/m³ (0.1883 mg/L)","t teórico ≈ 619 min (10.3 h)","FS = 2 → ≈ 5.2 h efectivas","Política escrita de recambio y descarte"]},{"id":12,"title":"Pregunta 12 · Refutación Técnica del «Guante Genérico Único»","prompt":"Su gerente propone «ahorrar» comprando un único guante genérico para toda la planta. Refute la propuesta con tres argumentos técnicos de la unidad (incluya permeación y costo del accidente).","modelAnswer":"1) Incompatibilidad química y permeación (EN 374): ningún elastómero resiste todas las clases (el nitrilo resiste xileno pero falla ante acetona/MEK; el PVC resiste ácidos pero se destruye con solventes; los isocianatos exigen laminado PE/EVOH). 2) Falsa seguridad y dermatitis/quemaduras: el químico permea invisiblemente causando dermatitis ocupacional irreversible (5 casos en Cotopaxi) y quemaduras, violando el DE 255 (EPP adecuado al riesgo). 3) Costo real del accidente (regla iceberg ×2.5): una sola quemadura química (USD 9,800 directo → ~USD 24,500 total) más el recargo en la prima IESS (Res. CD 513) supera con creces el ahorro aparente de comprar un guante genérico.","keyChecklist":["Compatibilidad específica por elastómero","Permeación invisible y sensibilización","Cumplimiento legal DE 255","Costo iceberg ×2.5 y prima IESS CD 513"]}],"INITIAL_COTOPAXI_STATE":{"studentName":"","studentId":"","teamName":"","executiveSummary":"","branchStatuses":{"1. Clasificar":"Crítico","2. Conocer la SDS":"Deficiente","3. Almacenar":"Crítico","4. Transportar / Manipular":"Deficiente","5. Seleccionar EPP":"Crítico","6. Programa":"Crítico"},"topThreeLevers":"","roleMatrices":[{"role":"Bodeguero","substances":"Xileno, thinner, HCl 32%, sosa 50%, peróxido 50%, cilindros","sgaClass":"GHS02, GHS03, GHS04, GHS05","respiratory":"Media máscara A2 (solventes) / E (ácidos) con fit test","eyesFace":"Gafas EN 166 + careta facial en trasvase corrosivos","hands":"Mecánico (sacos ≤25 kg) + Nitrilo 0.4 mm / Neopreno EN 374 según agente","bodyFeet":"Algodón antiestático, delantal PEVA/neopreno, botas S3 antiestáticas","standardRef":"EN 374, EN 166, EN 143/371, EN ISO 20345, RTE INEN 078"},{"role":"Molinero","substances":"Pigmentos en polvo, carbonato, resinas y solventes de dispersión","sgaClass":"GHS02, GHS07 + Ruido > 100 dB(A)","respiratory":"Media máscara combinada A2P3 (o P3 en molienda seca) con fit test","eyesFace":"Gafas cerradas protección lateral contra polvo/salpicadura","hands":"Nitrilo 0.4 mm (solventes) / desechable en muestreo + mecánico en sacos","bodyFeet":"Algodón antiestático manga larga, cofia, botas S1/S3 + tapones silicona y orejeras","standardRef":"EN 143/371, NTE INEN-EN 374, EN 166, EN ISO 20345"},{"role":"Aplicador de Poliuretano","substances":"Endurecedor de poliuretano (isocianatos) + disolventes de aplicación","sgaClass":"GHS06/GHS08 (H331, H317, H334) + GHS02","respiratory":"Aire suministrado (línea de aire) OBLIGATORIO (prohibido filtro A)","eyesFace":"Gafas herméticas + capuz integrado","hands":"Guante laminado PE/EVOH + sobreguante nitrilo (doble guante)","bodyFeet":"Mono Tipo 5/6 con capucha (EN 13982/13034) y botas S3 antiestáticas","standardRef":"SDS Sec. 8, NIOSH 42 CFR 84, EN 13982/13034, NTE INEN-EN 374"}],"assumptionsDiscussion":"","normativeGaps":"","planNotes":{"M1 – M2":"Actualizar 5 SDS faltantes/vencidas en español y publicar matriz de 14 puestos.","M3 – M4":"Reubicar peróxido y sosa (68.4% → 100%), instalar bandejas 110% y carros con freno.","M5 – M6":"Adquirir EPP certificado EN 374 / aire suministrado y ejecutar 22/22 fit tests.","M7 – M8":"Capacitar a 105 operativos (58.1% → ≥90%) e implantar cambio de cartucho cada 2.2 h.","M9 – M10":"Desplegar 60 observaciones mensuales en bodega, molienda y envasado.","M11 – M12":"Cerrar auditoría de cliente mes 12 y presentar proyecto de sustitución a base agua."},"rubricScores":{"resumen":8,"diagnostico":12,"matriz-epp":20,"calculos":12,"plan-tablero":12,"normativo":8,"defensa":8}},"RESOLVED_COTOPAXI_EXAMPLE":{"studentName":"Equipo Ingeniería SST — Modelo Resuelto","studentId":"ING-IND-EPP-2026","teamName":"Consultoría Química Cotopaxi","executiveSummary":"Diagnóstico: en Química Cotopaxi S.A. los 3 accidentes (IF 2.22, IG 34.72) y 6 lesiones leves (5 dermatitis, 1 quemadura) no ocurrieron por ausencia de EPP, sino por selección errónea (guantes genéricos, filtro P contra vapores), cero fit tests (0/22) y segregación crítica en bodega (68.4%). Las tres palancas prioritarias con USD 48,000 en 12 meses son: (1) segregación 100% y bandejas 110% en bodega (M3–M4), (2) matriz por puesto basada en SDS Sección 8 + aire suministrado en poliuretano + 22/22 fit tests (M1–M6), y (3) capacitación + tablero de 60 observaciones/mes para llevar el uso correcto del 61.3% al ≥ 90%. El ROI es positivo al contabilizar costos totales (+10.9% moderado con iceberg ×2.5; +35.9% con prima IESS Res. CD 513), y el siguiente paso estratégico rentable es sustituir solventes por base agua.","branchStatuses":{"1. Clasificar":"Crítico","2. Conocer la SDS":"Deficiente","3. Almacenar":"Crítico","4. Transportar / Manipular":"Deficiente","5. Seleccionar EPP":"Crítico","6. Programa":"Crítico"},"topThreeLevers":"Palanca 1 (Rama 3 — Bodega): Separar inmediatamente peróxido de hidrógeno de inflamables y sosa de ácidos, completar bandejas 110% (68.4% → 100%). Palanca 2 (Ramas 2 y 5 — Matriz y Ajuste): Traducir las 38 SDS Sección 8 a matriz de 14 puestos, sustituir guantes genéricos por EN 374, instalar aire suministrado en poliuretano y certificar 22/22 fit tests. Palanca 3 (Rama 6 — Sostenimiento): Implantar recambio de cartucho xileno cada 2.2 h y tablero mensual de 60 observaciones para impedir el decaimiento post-capacitación.","roleMatrices":[{"role":"Bodeguero","substances":"Xileno, thinner, HCl 32%, sosa 50%, peróxido 50%, cilindros","sgaClass":"GHS02, GHS03, GHS04, GHS05","respiratory":"Media máscara A2 (solventes) / E (ácidos) con fit test","eyesFace":"Gafas EN 166 + careta facial en trasvase corrosivos","hands":"Mecánico (sacos ≤25 kg) + Nitrilo 0.4 mm / Neopreno EN 374 según agente","bodyFeet":"Algodón antiestático, delantal PEVA/neopreno, botas S3 antiestáticas","standardRef":"EN 374, EN 166, EN 143/371, EN ISO 20345, RTE INEN 078"},{"role":"Molinero","substances":"Pigmentos en polvo, carbonato, resinas y solventes de dispersión","sgaClass":"GHS02, GHS07 + Ruido > 100 dB(A)","respiratory":"Media máscara combinada A2P3 (o P3 en molienda seca) con fit test","eyesFace":"Gafas cerradas protección lateral contra polvo/salpicadura","hands":"Nitrilo 0.4 mm (solventes) / desechable en muestreo + mecánico en sacos","bodyFeet":"Algodón antiestático manga larga, cofia, botas S1/S3 + tapones silicona y orejeras","standardRef":"EN 143/371, NTE INEN-EN 374, EN 166, EN ISO 20345"},{"role":"Aplicador de Poliuretano","substances":"Endurecedor de poliuretano (isocianatos) + disolventes de aplicación","sgaClass":"GHS06/GHS08 (H331, H317, H334) + GHS02","respiratory":"Aire suministrado (línea de aire) OBLIGATORIO (prohibido filtro A)","eyesFace":"Gafas herméticas + capuz integrado","hands":"Guante laminado PE/EVOH + sobreguante nitrilo (doble guante)","bodyFeet":"Mono Tipo 5/6 con capucha (EN 13982/13034) y botas S3 antiestáticas","standardRef":"SDS Sec. 8, NIOSH 42 CFR 84, EN 13982/13034, NTE INEN-EN 374"}],"assumptionsDiscussion":"Los 6 cálculos reproducen exactamente el expediente: HH = 270,720 → IF = 2.22 e IG = 34.72; cartucho 35 g con 100 ppm xileno (434 mg/m³) dura 269 min (4.5 h) y 2.2 h con FS = 2 por humedad del 80% en Quito; tolueno 20 ppm equivale a 75 mg/m³ (y 50 ppm a 188.3 mg/m³); uso inicial 61.3% (bodega 54.2%); ROI −55.6% conservador, +10.9% moderado y +35.9% alto. Discusión crítica: el supuesto de 100 ppm en envasado debe validarse mediante muestreo higiénico personal (bomba gravimétrica/tubo carbón) y medición de mezcla real de solventes para ajustar la frecuencia de cambio con datos de planta.","normativeGaps":"1) DE 255 (2024): brecha en entrega sin registro firmado, falta de capacitación documentada, 5 SDS faltantes/vencidas y 0/22 fit tests. 2) RTE INEN 078 y NTE INEN 2266: segregación incumplida en 12/38 posiciones (68.4%), 6 envases sin bandeja 110%, carro porta-tambores sin freno y kit antiderrame a 80 m. 3) Res. CD 513 IESS: IF 2.22 e IG 34.72 penalizan la prima diferencial (~USD 12,000 evitables). 4) Ley de Tránsito (arts. 47–52): verificar paneles naranjas, número ONU, hoja de emergencia ERG, licencia de conductor y horarios de baja concurrencia en despachos externos.","planNotes":{"M1 – M2":"Actualizar 5 SDS faltantes/vencidas en español y publicar matriz de 14 puestos.","M3 – M4":"Reubicar peróxido y sosa (68.4% → 100%), instalar bandejas 110% y carros con freno.","M5 – M6":"Adquirir EPP certificado EN 374 / aire suministrado y ejecutar 22/22 fit tests.","M7 – M8":"Capacitar a 105 operativos (58.1% → ≥90%) e implantar cambio de cartucho cada 2.2 h.","M9 – M10":"Desplegar 60 observaciones mensuales en bodega, molienda y envasado.","M11 – M12":"Cerrar auditoría de cliente mes 12 y presentar proyecto de sustitución a base agua."},"rubricScores":{"resumen":10,"diagnostico":15,"matriz-epp":25,"calculos":15,"plan-tablero":15,"normativo":10,"defensa":10}}};
+
+const STATE = {
+  tab: 'resumen',
+  phase: 1,
+  selectedSds: 8,
+  compatDetail: 'Seleccione una celda de la matriz 6×6 para inspeccionar la regla de segregación.',
+  selectedProfileId: DATA.SUBSTANCE_EPP_PROFILES[0].id,
+  oelMultiple: 'hasta10',
+  hasBeard: false,
+  glossaryQuery: '',
+  glossaryCat: 'Todos',
+  quizAnswers: {},
+  quizSubmitted: false,
+  revealedEssays: {},
+  workshop: JSON.parse(localStorage.getItem('unidad3_cotopaxi_offline_v1') || 'null') || JSON.parse(JSON.stringify(DATA.INITIAL_COTOPAXI_STATE)),
+  calc: {
+    trabajadores: 120, horasSem: 48, semanas: 47, acc: 3, dias: 47,
+    w: 35, f: 0.10, ppm: 100, pm: 106.2, q: 30, fs: 2,
+    convPpm: 20, convPm: 92.1,
+    obsCumple: 147, obsTotal: 240,
+    testN: 105, testAntes: 61, testDespues: 97,
+    costoProg: 48000, dermN: 5, dermCost: 2300, quemN: 1, quemCost: 9800, iceberg: 2.5, primaIess: 12000
+  }
+};
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function saveWorkshop() {
+  try { localStorage.setItem('unidad3_cotopaxi_offline_v1', JSON.stringify(STATE.workshop)); } catch (e) {}
+}
+
+function parseHash() {
+  const raw = (window.location.hash || '#/resumen').replace(/^#\/?/, '');
+  if (raw.indexOf('caso-cotopaxi') === 0) {
+    STATE.tab = 'caso-cotopaxi';
+    const m = raw.match(/fase-([1-4])/);
+    STATE.phase = m ? Number(m[1]) : 1;
+    return;
+  }
+  const found = DATA.TABS.find(function(t) { return t.id === raw; });
+  STATE.tab = found ? found.id : 'resumen';
+}
+
+function navigate(tabId, phase) {
+  STATE.tab = tabId;
+  if (tabId === 'caso-cotopaxi') {
+    STATE.phase = phase || STATE.phase || 1;
+    window.location.hash = '#/caso-cotopaxi/fase-' + STATE.phase;
+  } else {
+    window.location.hash = '#/' + tabId;
+  }
+  render();
+}
+
+function copyCurrentUrl() {
+  const url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  }
+}
+
+function renderTabs() {
+  const nav = document.getElementById('tab-nav');
+  nav.innerHTML = DATA.TABS.map(function(t) {
+    const active = STATE.tab === t.id ? 'active' : '';
+    return '<button class="tab-btn ' + active + '" type="button" onclick="navigate(\'' + t.id + '\')">' + esc(t.shortTitle) + '</button>';
+  }).join('');
+  document.getElementById('active-hash').textContent = window.location.hash || '#/resumen';
+}
+
+function renderResumen() {
+  const rda = DATA.LEARNING_OUTCOMES.map(function(r) {
+    return '<li style="margin-bottom:6px;"><strong>' + esc(r.code) + ':</strong> ' + esc(r.text) + '</li>';
+  }).join('');
+  const cards = DATA.THEMATIC_CARDS.map(function(c) {
+    return '<div class="subcard" style="border-top:4px solid ' + c.accentHex + ';background:#fff;">' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:8px;">' +
+        '<span class="pill" style="background:#f1f5f9;color:' + c.accentHex + ';">' + esc(c.code) + '</span>' +
+        '<span class="muted">' + esc(c.standardTag) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(c.title) + '</h3>' +
+      '<p class="muted" style="margin:0 0 8px;">' + esc(c.summary) + '</p>' +
+      '<ul style="margin:0 0 10px;padding-left:18px;font-size:12px;">' +
+        c.parameters.map(function(p) { return '<li>' + esc(p) + '</li>'; }).join('') +
+      '</ul>' +
+      '<button class="btn btn-outline" type="button" onclick="navigate(\'' + c.targetTab + '\')">Abrir sección →</button>' +
+    '</div>';
+  }).join('');
+
+  const chain = DATA.CHAIN_OF_CUSTODY_STAGES.map(function(s) {
+    return '<div class="subcard" style="border-top:3px solid ' + s.accentHex + ';">' +
+      '<div style="font-size:11px;font-weight:800;color:' + s.accentHex + ';">ETAPA ' + s.step + '</div>' +
+      '<h3 style="margin:4px 0 6px;">' + esc(s.title) + '</h3>' +
+      '<ul style="margin:0;padding-left:16px;font-size:11.5px;color:#475569;">' +
+        s.rules.map(function(r) { return '<li>' + esc(r) + '</li>'; }).join('') +
+      '</ul></div>';
+  }).join('');
+
+  const mapBranches = DATA.MENTAL_MAP_BRANCHES.map(function(b) {
+    return '<div class="subcard" style="border-left:4px solid ' + b.accentHex + ';background:#fff;">' +
+      '<div style="font-weight:800;color:' + b.accentHex + ';font-size:13px;">' + esc(b.title) + '</div>' +
+      '<div class="muted" style="margin-bottom:6px;">' + esc(b.subtitle) + '</div>' +
+      '<ul style="margin:0;padding-left:16px;font-size:12px;">' +
+        b.items.map(function(i) { return '<li>' + esc(i) + '</li>'; }).join('') +
+      '</ul></div>';
+  }).join('');
+
+  const norms = DATA.NORMATIVE_LEVELS.map(function(n) {
+    return '<div class="subcard" style="background:#fff;">' +
+      '<div style="font-weight:800;color:#112240;font-size:13px;">' + esc(n.level) + '</div>' +
+      '<div class="muted" style="margin-bottom:6px;">' + esc(n.scope) + '</div>' +
+      '<ul style="margin:0;padding-left:16px;font-size:12px;">' +
+        n.standards.map(function(st) { return '<li><strong>' + esc(st.code) + ':</strong> ' + esc(st.detail) + '</li>'; }).join('') +
+      '</ul></div>';
+  }).join('');
+
+  return '<section class="card" style="border-left:4px solid #1d4ed8;">' +
+    '<h2>Resultados de Aprendizaje Clave (RdA 3.1 – 3.4)</h2>' +
+    '<ul style="margin:8px 0 0;padding-left:20px;font-size:13px;">' + rda + '</ul>' +
+  '</section>' +
+  '<section class="card"><h2>4 Bloques Temáticos Integrados</h2><div class="grid-2">' + cards + '</div></section>' +
+  '<section class="card"><h2>Cadena de Custodia Operativa (5 Etapas)</h2><div class="grid-5">' + chain + '</div></section>' +
+  '<section class="card"><h2>Mapa Mental de la Unidad (6 Ramas)</h2><div class="grid-3">' + mapBranches + '</div></section>' +
+  '<section class="card"><h2>Marco Normativo en 4 Niveles (Internacional, ONU, INEN y Legal Ecuador)</h2><div class="grid-2">' + norms + '</div></section>';
+}
+
+function selectSds(num) {
+  STATE.selectedSds = num;
+  render();
+}
+
+function selectCompat(g1, g2) {
+  const cell = DATA.COMPATIBILITY_MATRIX[g1][g2];
+  STATE.compatDetail = g1 + ' + ' + g2 + ' → ' + cell.status.toUpperCase() + ': ' + cell.reason;
+  render();
+}
+
+function renderSgaSdsBodega() {
+  const sgaCards = DATA.SGA_HAZARD_CLASSES.map(function(s) {
+    return '<div class="subcard" style="border-top:4px solid ' + s.accentHex + ';background:#fff;">' +
+      '<div style="display:flex;justify-content:space-between;margin-bottom:6px;">' +
+        '<strong style="color:' + s.accentHex + ';">' + esc(s.code) + '</strong>' +
+        '<span class="muted">' + esc(s.symbolName) + '</span>' +
+      '</div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<p style="font-size:12px;margin:4px 0;"><strong>Ejemplos:</strong> ' + esc(s.examples) + '</p>' +
+      '<p style="font-size:11.5px;margin:4px 0;color:#475569;"><strong>Frases H/P:</strong> ' + esc(s.hPhrases) + ' · ' + esc(s.pPhrases) + '</p>' +
+      '<p style="font-size:12px;margin:6px 0 4px;"><strong>EPP clave:</strong> ' + esc(s.eppSummary) + '</p>' +
+      '<p style="font-size:11.5px;margin:0;color:#0f766e;"><strong>Bodega:</strong> ' + esc(s.storageRule) + '</p>' +
+    '</div>';
+  }).join('');
+
+  const sdsButtons = DATA.SDS_SECTIONS.map(function(sec) {
+    const active = STATE.selectedSds === sec.number;
+    const bg = active ? '#112240' : (sec.criticalForEpp ? '#eff6ff' : '#f8fafc');
+    const col = active ? '#fff' : (sec.criticalForEpp ? '#1d4ed8' : '#334155');
+    return '<button type="button" onclick="selectSds(' + sec.number + ')" style="padding:7px 9px;border-radius:7px;border:1px solid #cbd5e1;background:' + bg + ';color:' + col + ';font-size:11.5px;font-weight:700;cursor:pointer;text-align:left;">S' + sec.number + ' · ' + esc(sec.title) + '</button>';
+  }).join('');
+  const currentSds = DATA.SDS_SECTIONS.find(function(s) { return s.number === STATE.selectedSds; }) || DATA.SDS_SECTIONS[7];
+
+  const groups = DATA.COMPATIBILITY_GROUPS;
+  const matrixRows = groups.map(function(g1) {
+    const cells = groups.map(function(g2) {
+      const cell = DATA.COMPATIBILITY_MATRIX[g1][g2];
+      const cls = cell.status === 'compatible' ? 'compat-ok' : (cell.status === 'precaucion' ? 'compat-warn' : 'compat-bad');
+      const label = cell.status === 'compatible' ? 'OK' : (cell.status === 'precaucion' ? 'PREC.' : 'NO');
+      return '<td class="' + cls + '" onclick="selectCompat(\'' + g1 + '\',\'' + g2 + '\')">' + label + '</td>';
+    }).join('');
+    return '<tr><th>' + esc(g1) + '</th>' + cells + '</tr>';
+  }).join('');
+
+  const bodegaKpis = DATA.BODEGA_STANDARDS.map(function(b) {
+    return '<div class="kpi"><div class="kpi-val mono">' + esc(b.metric) + '</div><div style="font-weight:700;font-size:12.5px;">' + esc(b.label) + '</div><div class="muted">' + esc(b.detail) + '</div></div>';
+  }).join('');
+
+  return '<section class="card"><h2>Clasificación SGA/GHS (9 Pictogramas y Clases de Peligro)</h2><div class="grid-2">' + sgaCards + '</div></section>' +
+  '<section class="card"><h2>Explorador Interactivo de la SDS (16 Secciones — Ejemplo Xileno)</h2>' +
+    '<div class="grid-4" style="margin-bottom:12px;">' + sdsButtons + '</div>' +
+    '<div class="subcard" style="background:#eff6ff;border-color:#93c5fd;">' +
+      '<div style="font-weight:800;color:#112240;font-size:14px;">Sección ' + currentSds.number + ': ' + esc(currentSds.title) + (currentSds.criticalForEpp ? ' ★ CRÍTICA PARA EPP' : '') + '</div>' +
+      '<p style="margin:6px 0;font-size:12.5px;">' + esc(currentSds.summary) + '</p>' +
+      '<p style="margin:0;font-size:12.5px;color:#1e3a8a;"><strong>Lectura real (Xileno):</strong> ' + esc(currentSds.xyleneExample) + '</p>' +
+    '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Matriz Interactiva de Compatibilidad Química (6 × 6)</h2>' +
+    '<p class="muted">Haga clic en cualquier celda para ver el criterio técnico de segregación (RTE INEN 078 / NTE INEN 2266).</p>' +
+    '<div style="overflow-x:auto;"><table><thead><tr><th>Familia</th>' + groups.map(function(g) { return '<th>' + esc(g) + '</th>'; }).join('') + '</tr></thead><tbody>' + matrixRows + '</tbody></table></div>' +
+    '<div class="subcard" style="margin-top:12px;background:#fefce8;border-color:#fde047;font-size:12.5px;font-weight:700;">' + esc(STATE.compatDetail) + '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Estándares Físicos de Bodega y Transporte Regulado (Regla 25 kg)</h2><div class="grid-3">' + bodegaKpis + '</div></section>';
+}
+
+function updateSelectorProfile(val) { STATE.selectedProfileId = val; render(); }
+function updateOel(val) { STATE.oelMultiple = val; render(); }
+function toggleBeard(checked) { STATE.hasBeard = checked; render(); }
+
+function renderSelectorEpp() {
+  const hierarchy = DATA.HIERARCHY_CONTROLS.map(function(h) {
+    return '<div class="subcard" style="border-left:4px solid ' + h.accentHex + ';background:#fff;">' +
+      '<div style="font-weight:800;color:' + h.accentHex + ';font-size:13px;">' + esc(h.name) + ' · ' + esc(h.efficacy) + '</div>' +
+      '<p style="margin:4px 0;font-size:12px;">' + esc(h.description) + '</p>' +
+      '<div class="muted">Ejemplo: ' + esc(h.example) + '</div></div>';
+  }).join('');
+
+  const prof = DATA.SUBSTANCE_EPP_PROFILES.find(function(p) { return p.id === STATE.selectedProfileId; }) || DATA.SUBSTANCE_EPP_PROFILES[0];
+  let respNote = prof.respiratory;
+  if (STATE.oelMultiple === 'idlh' || prof.id === 'poliuretano-iso') {
+    respNote = 'AIRE SUMINISTRADO (Línea de aire continuo o AIRA autónomo) — obligatorio en IDLH, >50×OEL o isocianatos.';
+  } else if (STATE.hasBeard) {
+    respNote = 'ALERTA BARBA: Prohibida media máscara por fuga facial. Usar equipo motorizado PAPR con capucha o afeitar zona de sellado.';
+  } else if (STATE.oelMultiple === 'hasta50') {
+    respNote = 'Máscara completa o equipo motorizado PAPR (protección hasta 50×OEL) + ' + prof.respiratory;
+  }
+
+  const filterCards = DATA.RESPIRATOR_FILTERS.map(function(f) {
+    return '<div class="subcard" style="background:#fff;">' +
+      '<span class="pill" style="background:' + f.colorHex + ';color:' + f.textHex + ';border:1px solid #cbd5e1;">Filtro ' + esc(f.code) + ' · ' + esc(f.colorName) + '</span>' +
+      '<div style="font-weight:700;font-size:12.5px;margin-top:6px;">' + esc(f.protectsAgainst) + '</div>' +
+      '<div class="muted">' + esc(f.examples) + '</div></div>';
+  }).join('');
+
+  const gloveRows = DATA.GLOVE_MATERIALS.map(function(g) {
+    return '<tr><td><strong>' + esc(g.material) + '</strong></td><td>' + esc(g.bestFor) + '</td><td style="color:#991b1b;">' + esc(g.avoidFor) + '</td><td>' + esc(g.recommendedLevel) + ' · ' + esc(g.en374Notes) + '</td></tr>';
+  }).join('');
+
+  return '<section class="card"><h2>Jerarquía de Controles (NIOSH / ISO 45001 / DE 255)</h2><div class="grid-5">' + hierarchy + '</div></section>' +
+  '<section class="card" style="border-top:4px solid #1d4ed8;">' +
+    '<h2>Selector Interactivo de EPP según Tipo de Sustancia y Tarea</h2>' +
+    '<div class="grid-3" style="margin-bottom:14px;">' +
+      '<div><label class="muted"><strong>1. Tarea y Sustancia</strong></label><select onchange="updateSelectorProfile(this.value)">' +
+        DATA.SUBSTANCE_EPP_PROFILES.map(function(p) { return '<option value="' + p.id + '" ' + (p.id === prof.id ? 'selected' : '') + '>' + esc(p.task) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div><label class="muted"><strong>2. Exposición estimada (OEL)</strong></label><select onchange="updateOel(this.value)">' +
+        '<option value="hasta10" ' + (STATE.oelMultiple === 'hasta10' ? 'selected' : '') + '>Hasta 10 × OEL (Media máscara)</option>' +
+        '<option value="hasta50" ' + (STATE.oelMultiple === 'hasta50' ? 'selected' : '') + '>10 a 50 × OEL (Completa / PAPR)</option>' +
+        '<option value="idlh" ' + (STATE.oelMultiple === 'idlh' ? 'selected' : '') + '>&gt; 50 × OEL / IDLH / Isocianatos</option>' +
+      '</select></div>' +
+      '<div style="display:flex;align-items:flex-end;"><label style="font-size:12.5px;font-weight:700;cursor:pointer;"><input type="checkbox" ' + (STATE.hasBeard ? 'checked' : '') + ' onchange="toggleBeard(this.checked)" style="width:auto;margin-right:6px;">Usuario con barba en zona de sellado</label></div>' +
+    '</div>' +
+    '<div class="grid-2">' +
+      '<div class="subcard"><strong>Clase SGA y Límite OEL:</strong><br>' + esc(prof.sgaClass) + '<br><span class="muted">' + esc(prof.oelReference) + '</span></div>' +
+      '<div class="subcard" style="background:#eff6ff;border-color:#93c5fd;"><strong>Protección Respiratoria Recomendada:</strong><br>' + esc(respNote) + '</div>' +
+      '<div class="subcard"><strong>Ojos y Cara:</strong><br>' + esc(prof.eyesFace) + '</div>' +
+      '<div class="subcard"><strong>Manos (EN 374):</strong><br>' + esc(prof.hands) + '</div>' +
+      '<div class="subcard"><strong>Cuerpo:</strong><br>' + esc(prof.body) + '</div>' +
+      '<div class="subcard"><strong>Pies y Audición:</strong><br>' + esc(prof.feetHearing) + '</div>' +
+    '</div>' +
+    '<div class="subcard" style="margin-top:12px;background:#fef2f2;border-color:#fca5a5;color:#991b1b;font-size:12.5px;"><strong>Advertencia crítica:</strong> ' + esc(prof.criticalWarning) + '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Código Europeo de Filtros Respiratorios (EN 143 / EN 371)</h2><div class="grid-3">' + filterCards + '</div></section>' +
+  '<section class="card"><h2>Compatibilidad de Elastómeros en Guantes (EN 374 — Permeación vs. Degradación)</h2>' +
+    '<div style="overflow-x:auto;"><table><thead><tr><th>Material</th><th>Recomendado para</th><th>Evitar en</th><th>Notas EN 374</th></tr></thead><tbody>' + gloveRows + '</tbody></table></div>' +
+  '</section>' +
+  '<section class="card"><h2>Cascada de Selección de EPP en 7 Pasos</h2><ol style="margin:6px 0 0;padding-left:20px;font-size:13px;">' +
+    DATA.SEVEN_STEP_CASCADE.map(function(s) { return '<li style="margin-bottom:4px;">' + esc(s.replace(/^\d+\.\s*/, '')) + '</li>'; }).join('') +
+  '</ol></section>';
+}
+
+function setCalc(field, val) {
+  STATE.calc[field] = Number(val) || 0;
+  render();
+}
+
+function renderCalculadoras() {
+  const c = STATE.calc;
+  const hh = c.trabajadores * c.horasSem * c.semanas;
+  const idxF = hh > 0 ? (c.acc * 200000) / hh : 0;
+  const idxG = hh > 0 ? (c.dias * 200000) / hh : 0;
+
+  const masaMg = c.w * c.f * 1000;
+  const concMgM3 = (c.ppm * c.pm) / 24.45;
+  const concMgL = concMgM3 / 1000;
+  const tMin = (c.q * concMgL) > 0 ? masaMg / (c.q * concMgL) : 0;
+  const tHoras = tMin / 60;
+  const tEfectivo = c.fs > 0 ? tHoras / c.fs : tHoras;
+
+  const convMgM3 = (c.convPpm * c.convPm) / 24.45;
+  const usoPct = c.obsTotal > 0 ? (c.obsCumple / c.obsTotal) * 100 : 0;
+  const testAntesPct = c.testN > 0 ? (c.testAntes / c.testN) * 100 : 0;
+  const testDespPct = c.testN > 0 ? (c.testDespues / c.testN) * 100 : 0;
+
+  const directSav = (c.dermN * c.dermCost) + (c.quemN * c.quemCost);
+  const modSav = directSav * c.iceberg;
+  const highSav = modSav + c.primaIess;
+  const roiCons = c.costoProg > 0 ? ((directSav - c.costoProg) / c.costoProg) * 100 : 0;
+  const roiMod = c.costoProg > 0 ? ((modSav - c.costoProg) / c.costoProg) * 100 : 0;
+  const roiHigh = c.costoProg > 0 ? ((highSav - c.costoProg) / c.costoProg) * 100 : 0;
+
+  const dashRows = DATA.COTOPAXI_DASHBOARD_TABLE.map(function(d) {
+    return '<tr><td><strong>' + esc(d.indicator) + '</strong></td><td>' + esc(d.measures) + '</td><td>' + esc(d.frequency) + '</td><td style="color:#991b1b;">' + esc(d.alertThreshold) + '</td><td style="color:#047857;font-weight:700;">' + esc(d.target12m) + '</td><td class="mono">' + esc(d.baseline) + '</td></tr>';
+  }).join('');
+
+  return '<div class="grid-2">' +
+    '<section class="card"><h3>F1 · Índices de Frecuencia (IF) y Gravedad (IG)</h3>' +
+      '<div class="grid-3" style="margin:8px 0;">' +
+        '<div><label class="muted">Trabajadores</label><input type="number" value="' + c.trabajadores + '" onchange="setCalc(\'trabajadores\',this.value)"></div>' +
+        '<div><label class="muted">H/sem</label><input type="number" value="' + c.horasSem + '" onchange="setCalc(\'horasSem\',this.value)"></div>' +
+        '<div><label class="muted">Semanas</label><input type="number" value="' + c.semanas + '" onchange="setCalc(\'semanas\',this.value)"></div>' +
+        '<div><label class="muted">Accidentes (N)</label><input type="number" value="' + c.acc + '" onchange="setCalc(\'acc\',this.value)"></div>' +
+        '<div><label class="muted">Días carga (D)</label><input type="number" value="' + c.dias + '" onchange="setCalc(\'dias\',this.value)"></div>' +
+      '</div>' +
+      '<div class="subcard mono">HH = <strong>' + hh.toLocaleString('en-US') + '</strong> · IF = <strong>' + idxF.toFixed(2) + '</strong> · IG = <strong>' + idxG.toFixed(2) + '</strong></div>' +
+    '</section>' +
+    '<section class="card"><h3>F2 · Vida Útil de Cartucho Químico (Carbón Activado)</h3>' +
+      '<div class="grid-3" style="margin:8px 0;">' +
+        '<div><label class="muted">Carbón W (g)</label><input type="number" step="1" value="' + c.w + '" onchange="setCalc(\'w\',this.value)"></div>' +
+        '<div><label class="muted">Capacidad f</label><input type="number" step="0.01" value="' + c.f + '" onchange="setCalc(\'f\',this.value)"></div>' +
+        '<div><label class="muted">Conc. (ppm)</label><input type="number" step="1" value="' + c.ppm + '" onchange="setCalc(\'ppm\',this.value)"></div>' +
+        '<div><label class="muted">Peso Mol. PM</label><input type="number" step="0.1" value="' + c.pm + '" onchange="setCalc(\'pm\',this.value)"></div>' +
+        '<div><label class="muted">Caudal Q (L/min)</label><input type="number" step="1" value="' + c.q + '" onchange="setCalc(\'q\',this.value)"></div>' +
+        '<div><label class="muted">Factor Seg. FS</label><input type="number" step="0.1" value="' + c.fs + '" onchange="setCalc(\'fs\',this.value)"></div>' +
+      '</div>' +
+      '<div class="subcard mono">C = ' + concMgM3.toFixed(1) + ' mg/m³ · Teórico = <strong>' + tHoras.toFixed(2) + ' h</strong> (' + Math.round(tMin) + ' min) · Efectivo (FS) = <strong style="color:#1d4ed8;">' + tEfectivo.toFixed(2) + ' h</strong></div>' +
+    '</section>' +
+    '<section class="card"><h3>F3 · Conversión ppm ↔ mg/m³ (25 °C, 1 atm)</h3>' +
+      '<div class="grid-2" style="margin:8px 0;">' +
+        '<div><label class="muted">Concentración (ppm)</label><input type="number" step="1" value="' + c.convPpm + '" onchange="setCalc(\'convPpm\',this.value)"></div>' +
+        '<div><label class="muted">Peso Molecular (g/mol)</label><input type="number" step="0.1" value="' + c.convPm + '" onchange="setCalc(\'convPm\',this.value)"></div>' +
+      '</div>' +
+      '<div class="subcard mono">mg/m³ = (ppm × PM) / 24.45 = <strong>' + convMgM3.toFixed(2) + ' mg/m³</strong></div>' +
+    '</section>' +
+    '<section class="card"><h3>F4 y F5 · Uso Correcto Observado y Test de Selección</h3>' +
+      '<div class="grid-3" style="margin:8px 0;">' +
+        '<div><label class="muted">Obs. correctas</label><input type="number" value="' + c.obsCumple + '" onchange="setCalc(\'obsCumple\',this.value)"></div>' +
+        '<div><label class="muted">Obs. totales</label><input type="number" value="' + c.obsTotal + '" onchange="setCalc(\'obsTotal\',this.value)"></div>' +
+        '<div><label class="muted">Evaluados (n)</label><input type="number" value="' + c.testN + '" onchange="setCalc(\'testN\',this.value)"></div>' +
+        '<div><label class="muted">Aprob. Antes</label><input type="number" value="' + c.testAntes + '" onchange="setCalc(\'testAntes\',this.value)"></div>' +
+        '<div><label class="muted">Aprob. Después</label><input type="number" value="' + c.testDespues + '" onchange="setCalc(\'testDespues\',this.value)"></div>' +
+      '</div>' +
+      '<div class="subcard mono">Uso = <strong>' + usoPct.toFixed(1) + '%</strong> (Meta ≥ 90%) · Test: <strong>' + testAntesPct.toFixed(1) + '% → ' + testDespPct.toFixed(1) + '%</strong></div>' +
+    '</section>' +
+  '</div>' +
+  '<section class="card"><h3>F6 · ROI del Programa de EPP en 3 Escenarios (Costo Iceberg ×2.5 y Res. CD 513)</h3>' +
+    '<div class="grid-4" style="margin:8px 0;">' +
+      '<div><label class="muted">Costo programa (USD)</label><input type="number" value="' + c.costoProg + '" onchange="setCalc(\'costoProg\',this.value)"></div>' +
+      '<div><label class="muted">Factor Iceberg</label><input type="number" step="0.1" value="' + c.iceberg + '" onchange="setCalc(\'iceberg\',this.value)"></div>' +
+      '<div><label class="muted">Ahorro Prima IESS (USD)</label><input type="number" value="' + c.primaIess + '" onchange="setCalc(\'primaIess\',this.value)"></div>' +
+      '<div><label class="muted">Directos evitados</label><input type="text" disabled value="USD ' + directSav.toLocaleString('en-US') + '"></div>' +
+    '</div>' +
+    '<div class="grid-3">' +
+      '<div class="kpi"><div class="muted">Escenario Conservador (Directos)</div><div class="kpi-val mono" style="color:#b91c1c;">' + roiCons.toFixed(1) + '%</div><div class="muted">USD ' + directSav.toLocaleString('en-US') + '</div></div>' +
+      '<div class="kpi"><div class="muted">Escenario Moderado (Iceberg ×' + c.iceberg + ')</div><div class="kpi-val mono" style="color:#047857;">+' + roiMod.toFixed(1) + '%</div><div class="muted">USD ' + modSav.toLocaleString('en-US') + '</div></div>' +
+      '<div class="kpi"><div class="muted">Escenario Alto (+Prima IESS)</div><div class="kpi-val mono" style="color:#1d4ed8;">+' + roiHigh.toFixed(1) + '%</div><div class="muted">USD ' + highSav.toLocaleString('en-US') + '</div></div>' +
+    '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Tablero Mensual de Control — Química Cotopaxi S.A. (Tabla 12.1)</h2>' +
+    '<div style="overflow-x:auto;"><table><thead><tr><th>Indicador</th><th>Qué mide</th><th>Frecuencia</th><th>Alerta</th><th>Meta 12m</th><th>Línea Base</th></tr></thead><tbody>' + dashRows + '</tbody></table></div>' +
+  '</section>';
+}
+
+function setGlossaryQuery(v) { STATE.glossaryQuery = v; render(); }
+function setGlossaryCat(v) { STATE.glossaryCat = v; render(); }
+function chooseQuiz(qId, key) { if (STATE.quizSubmitted) return; STATE.quizAnswers[qId] = key; render(); }
+function submitQuiz() { STATE.quizSubmitted = true; render(); }
+function resetQuiz() { STATE.quizAnswers = {}; STATE.quizSubmitted = false; render(); }
+function toggleEssay(id) { STATE.revealedEssays[id] = !STATE.revealedEssays[id]; render(); }
+
+function renderGlosarioTest() {
+  const q = STATE.glossaryQuery.trim().toLowerCase();
+  const filtered = DATA.GLOSSARY_24.filter(function(item) {
+    const catOk = STATE.glossaryCat === 'Todos' || item.category === STATE.glossaryCat;
+    if (!catOk) return false;
+    if (!q) return true;
+    return item.term.toLowerCase().indexOf(q) !== -1 || item.definition.toLowerCase().indexOf(q) !== -1;
+  });
+
+  const glossCards = filtered.map(function(g) {
+    return '<div class="subcard" style="background:#fff;">' +
+      '<div style="font-weight:800;color:#112240;font-size:13px;margin-bottom:4px;">' + esc(g.term) + '</div>' +
+      '<p style="margin:0 0 6px;font-size:12px;color:#475569;">' + esc(g.definition) + '</p>' +
+      '<span class="pill" style="background:#eff6ff;color:#1d4ed8;">' + esc(g.category) + '</span>' +
+    '</div>';
+  }).join('');
+
+  let correct = 0;
+  DATA.QUIZ_8_MCQS.forEach(function(item) { if (STATE.quizAnswers[item.id] === item.correctKey) correct++; });
+
+  const quizHtml = DATA.QUIZ_8_MCQS.map(function(item) {
+    const chosen = STATE.quizAnswers[item.id];
+    const opts = item.options.map(function(o) {
+      let cls = 'option-btn';
+      if (!STATE.quizSubmitted && chosen === o.key) cls += ' selected';
+      if (STATE.quizSubmitted && o.key === item.correctKey) cls += ' right';
+      else if (STATE.quizSubmitted && chosen === o.key && o.key !== item.correctKey) cls += ' wrong';
+      return '<button type="button" class="' + cls + '" onclick="chooseQuiz(' + item.id + ',\'' + o.key + '\')"><strong>' + o.key + '.</strong> ' + esc(o.text) + '</button>';
+    }).join('');
+    const just = STATE.quizSubmitted ? '<div class="subcard" style="background:#f8fafc;font-size:12px;margin-top:6px;"><strong>Justificación:</strong> ' + esc(item.justification) + '</div>' : '';
+    return '<div class="subcard" style="background:#fff;margin-bottom:10px;"><div style="font-weight:800;font-size:13px;margin-bottom:8px;">' + item.id + '. ' + esc(item.question) + '</div>' + opts + just + '</div>';
+  }).join('');
+
+  const essaysHtml = DATA.ESSAY_4_PROMPTS.map(function(e) {
+    const open = !!STATE.revealedEssays[e.id];
+    return '<div class="subcard" style="background:#fff;margin-bottom:10px;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+        '<strong style="color:#112240;font-size:13px;">' + esc(e.title) + '</strong>' +
+        '<button type="button" class="btn btn-outline" onclick="toggleEssay(' + e.id + ')">' + (open ? 'Ocultar solución' : 'Ver solución modelo') + '</button>' +
+      '</div>' +
+      '<p style="font-size:12.5px;margin:0 0 8px;">' + esc(e.prompt) + '</p>' +
+      (open ? '<div class="subcard" style="background:#ecfdf5;border-color:#6ee7b7;font-size:12.5px;"><strong>Solución modelo:</strong> ' + esc(e.modelAnswer) + '</div>' : '') +
+    '</div>';
+  }).join('');
+
+  return '<section class="card"><h2>Glosario Técnico Oficial (24 Términos — Tabla 14.1)</h2>' +
+    '<div class="grid-2" style="margin-bottom:12px;">' +
+      '<input type="text" placeholder="Buscar término o definición..." value="' + esc(STATE.glossaryQuery) + '" oninput="setGlossaryQuery(this.value)">' +
+      '<select onchange="setGlossaryCat(this.value)">' +
+        ['Todos', 'Fundamentos y SGA', 'Almacenamiento y Transporte', 'EPP y Certificación', 'Gestión y Métricas'].map(function(cat) {
+          return '<option value="' + esc(cat) + '" ' + (STATE.glossaryCat === cat ? 'selected' : '') + '>' + esc(cat) + '</option>';
+        }).join('') +
+      '</select>' +
+    '</div>' +
+    '<div class="grid-3">' + glossCards + '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Autoevaluación Oficial (8 Reactivos · Tabla 14.2)</h2>' +
+    (STATE.quizSubmitted ? '<div class="subcard" style="background:#ecfdf5;border-color:#6ee7b7;margin-bottom:12px;font-weight:800;">Puntaje: ' + correct + ' / 8 (' + Math.round((correct / 8) * 100) + '%) · Clave oficial: 1:B, 2:B, 3:C, 4:C, 5:B, 6:B, 7:B, 8:B</div>' : '') +
+    quizHtml +
+    '<div style="display:flex;gap:8px;margin-top:10px;">' +
+      '<button type="button" class="btn" onclick="submitQuiz()">Calificar 8 Reactivos</button>' +
+      '<button type="button" class="btn btn-outline" onclick="resetQuiz()">Reiniciar</button>' +
+    '</div>' +
+  '</section>' +
+  '<section class="card"><h2>Parte B · 4 Casos de Desarrollo (Preguntas 9 a 12)</h2>' + essaysHtml + '</section>';
+}
+
+function loadResolvedCase() { STATE.workshop = JSON.parse(JSON.stringify(DATA.RESOLVED_COTOPAXI_EXAMPLE)); saveWorkshop(); render(); }
+function resetCase() { STATE.workshop = JSON.parse(JSON.stringify(DATA.INITIAL_COTOPAXI_STATE)); saveWorkshop(); render(); }
+function updateWorkshopField(k, v) { STATE.workshop[k] = v; saveWorkshop(); }
+function updateRubric(id, val) { STATE.workshop.rubricScores[id] = Number(val) || 0; saveWorkshop(); render(); }
+
+function renderCasoCotopaxi() {
+  const w = STATE.workshop;
+  const phaseBtns = [1, 2, 3, 4].map(function(p) {
+    return '<button type="button" class="tab-btn ' + (STATE.phase === p ? 'active' : '') + '" onclick="navigate(\'caso-cotopaxi\',' + p + ')">Fase ' + p + '</button>';
+  }).join('');
+
+  let totalScore = 0;
+  DATA.COTOPAXI_RUBRIC_100.forEach(function(r) { totalScore += Number(w.rubricScores[r.id]) || 0; });
+
+  let body = '';
+  if (STATE.phase === 1) {
+    const rows = DATA.COTOPAXI_BRANCH_DIAGNOSIS.map(function(b) {
+      return '<tr><td><strong>' + esc(b.branch) + '</strong></td><td>' + esc(b.finding) + '</td><td>' + esc(b.consequence) + '</td><td><strong>' + esc(w.branchStatuses[b.branch] || b.defaultStatus) + '</strong></td></tr>';
+    }).join('');
+    body = '<h3>Fase 1 · Diagnóstico 6 Ramas y Resumen Ejecutivo</h3>' +
+      '<table><thead><tr><th>Rama</th><th>Hallazgo</th><th>Consecuencia</th><th>Estado</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div style="margin-top:12px;"><label class="muted"><strong>Resumen Ejecutivo (10 pts)</strong></label><textarea rows="4" oninput="updateWorkshopField(\'executiveSummary\',this.value)">' + esc(w.executiveSummary) + '</textarea></div>' +
+      '<div style="margin-top:10px;"><label class="muted"><strong>3 Palancas Prioritarias (15 pts)</strong></label><textarea rows="4" oninput="updateWorkshopField(\'topThreeLevers\',this.value)">' + esc(w.topThreeLevers) + '</textarea></div>';
+  } else if (STATE.phase === 2) {
+    const rRows = w.roleMatrices.map(function(r) {
+      return '<tr><td><strong>' + esc(r.role) + '</strong></td><td>' + esc(r.substances) + '<br><small>' + esc(r.sgaClass) + '</small></td><td>' + esc(r.respiratory) + '</td><td>' + esc(r.eyesFace) + '</td><td>' + esc(r.hands) + '</td><td>' + esc(r.bodyFeet) + '</td></tr>';
+    }).join('');
+    body = '<h3>Fase 2 · Matriz de EPP de 3 Puestos Críticos (25 pts) y Supuestos</h3>' +
+      '<div style="overflow-x:auto;"><table><thead><tr><th>Puesto</th><th>Sustancias / SGA</th><th>Respiratoria</th><th>Ojos/Cara</th><th>Manos</th><th>Cuerpo/Pies</th></tr></thead><tbody>' + rRows + '</tbody></table></div>' +
+      '<div style="margin-top:12px;"><label class="muted"><strong>Discusión de Supuestos de Cálculo (15 pts)</strong></label><textarea rows="4" oninput="updateWorkshopField(\'assumptionsDiscussion\',this.value)">' + esc(w.assumptionsDiscussion) + '</textarea></div>';
+  } else if (STATE.phase === 3) {
+    const pRows = DATA.PLAN_12_MONTHS.map(function(p) {
+      return '<tr><td class="mono"><strong>' + esc(p.period) + '</strong></td><td><strong>' + esc(p.title) + '</strong><br><small>' + esc(p.branch) + '</small></td><td>' + esc(p.milestone) + '</td><td style="color:#047857;font-weight:700;">' + esc(p.indicator) + '</td></tr>';
+    }).join('');
+    body = '<h3>Fase 3 · Plan 12 Meses (M1–M12) y Brechas Legales Ecuador</h3>' +
+      '<table><thead><tr><th>Periodo</th><th>Intervención</th><th>Hito Verificable</th><th>Indicador</th></tr></thead><tbody>' + pRows + '</tbody></table>' +
+      '<div style="margin-top:12px;"><label class="muted"><strong>Verificación Normativa Ecuador (DE 255, CD 513, RTE 078, NTE 2266, Ley Tránsito)</strong></label><textarea rows="4" oninput="updateWorkshopField(\'normativeGaps\',this.value)">' + esc(w.normativeGaps) + '</textarea></div>';
+  } else {
+    const rubRows = DATA.COTOPAXI_RUBRIC_100.map(function(r) {
+      const val = Number(w.rubricScores[r.id]) || 0;
+      return '<tr><td><strong>' + esc(r.section) + '</strong></td><td>' + esc(r.expected) + '</td><td><input type="range" min="0" max="' + r.maxPoints + '" value="' + val + '" onchange="updateRubric(\'' + r.id + '\',this.value)"> <strong class="mono">' + val + '/' + r.maxPoints + '</strong></td></tr>';
+    }).join('');
+    body = '<h3>Fase 4 · Rúbrica Oficial de 100 Puntos (Tabla 13.1) — Total: <span class="mono" style="color:#1d4ed8;">' + totalScore + ' / 100</span></h3>' +
+      '<table><thead><tr><th>Sección</th><th>Criterio Esperado</th><th>Puntaje</th></tr></thead><tbody>' + rubRows + '</tbody></table>';
+  }
+
+  return '<section class="card">' +
+    '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">' +
+      '<div><h2 style="margin:0;">Taller Integrador: Química Cotopaxi S.A. (Del 61% al 90%)</h2><div class="muted">120 trabajadores · 38 sustancias · USD 48,000/año · Rúbrica 100 pts</div></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-green" onclick="loadResolvedCase()">Cargar ejemplo resuelto</button>' +
+        '<button type="button" class="btn btn-outline" onclick="resetCase()">Reiniciar</button>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' + phaseBtns + '</div>' +
+    body +
+  '</section>';
+}
+
+function render() {
+  renderTabs();
+  const root = document.getElementById('app-root');
+  if (STATE.tab === 'resumen') root.innerHTML = renderResumen();
+  else if (STATE.tab === 'sga-sds-bodega') root.innerHTML = renderSgaSdsBodega();
+  else if (STATE.tab === 'selector-epp') root.innerHTML = renderSelectorEpp();
+  else if (STATE.tab === 'calculadoras-cotopaxi') root.innerHTML = renderCalculadoras();
+  else if (STATE.tab === 'glosario-test') root.innerHTML = renderGlosarioTest();
+  else root.innerHTML = renderCasoCotopaxi();
+}
+
+window.addEventListener('hashchange', function() { parseHash(); render(); });
+parseHash();
+render();
+</script>
+</body>
+</html>
