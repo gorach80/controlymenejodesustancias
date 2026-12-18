@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Docente — Preparación e Impartición de Clase (UPSE 2026-2)</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --surface: #ffffff; --surface2: #f8fafc; --text: #0f172a; --muted: #475569;
+    --primary: #0f4c81; --accent: #0e7c66; --warn: #d97706; --border: #cbd5e1;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface2: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+    --primary: #38bdf8; --accent: #34d399; --warn: #fbbf24; --border: #334155;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.58; }
+  .topbar { position: sticky; top: 0; z-index: 60; background: var(--surface); border-bottom: 2px solid var(--primary); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+  .nav-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .nav-a, .btn { text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.8rem; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
+  .nav-a:hover, .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+  .btn-accent { background: #0e7c66; color: #fff; border-color: #0e7c66; }
+  .timer-pill { display: inline-flex; align-items: center; gap: 6px; background: #0f172a; color: #34d399; padding: 5px 11px; border-radius: 8px; font-family: Consolas, monospace; font-weight: 800; font-size: 0.9rem; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 20px 18px 60px; }
+  .hero { background: linear-gradient(135deg, #0b2545, #0f4c81 55%, #0e7c66); color: #fff; padding: 24px 28px; border-radius: 16px; margin-bottom: 18px; }
+  .hero h1 { margin: 6px 0 8px; font-size: 1.7rem; }
+  .hero p { margin: 0; color: #e2e8f0; }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .res-link { display: block; text-decoration: none; background: var(--surface); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px 14px; color: var(--text); transition: border-color 0.15s; }
+  .res-link:hover { border-color: var(--accent); }
+  .res-link strong { display: block; color: var(--primary); font-size: 0.92rem; margin-bottom: 2px; }
+  .res-link small { color: var(--muted); font-size: 0.78rem; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 10px; color: var(--primary); font-size: 1.3rem; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+
+  .chk-grid { display: grid; gap: 7px; }
+  .chk-row { display: flex; gap: 9px; align-items: flex-start; padding: 8px 11px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
+
+  .moment-card { background: var(--surface2); border: 1.5px solid var(--border); border-left: 5px solid var(--primary); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .m-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .m-badge { display: inline-block; background: #0e7c66; color: #fff; font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .m-head h3 { margin: 5px 0 3px; color: var(--primary); font-size: 1.12rem; }
+  .m-res { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .m-done-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.84rem; background: var(--surface); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+  .m-steps { margin: 0 0 10px 18px; padding: 0; font-size: 0.9rem; }
+  .m-steps li { margin-bottom: 7px; }
+  .m-steps a { color: var(--accent); font-weight: 700; }
+  .m-tip { background: rgba(217,119,6,0.1); border-left: 4px solid #d97706; padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.85rem; }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { background: #0f4c81; color: #fff; padding: 8px 10px; text-align: left; border: 1px solid #0f4c81; }
+  td { padding: 7px 10px; border: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: var(--surface2); }
+
+  .keys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+  .key-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.84rem; }
+  .key-box h4 { margin: 0 0 6px; color: var(--accent); }
+  .key-box ul { margin: 0 0 0 16px; padding: 0; }
+
+  @media print {
+    .topbar, .m-done-lbl { display: none !important; }
+    body { background: #fff; color: #000; font-size: 9.6pt; }
+    .card, .moment-card { break-inside: avoid; border: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="nav-group">
+    <a class="nav-a" href="#sec-prep">0. Preparación</a>
+    <a class="nav-a" href="#sec-guion">1. Clase 120 min</a>
+    <a class="nav-a" href="#sec-claves">2. Claves y Preguntas</a>
+    <a class="nav-a" href="#sec-semanas">3. Plan 6 Semanas</a>
+  </div>
+  <div class="nav-group">
+    <span class="timer-pill" id="live-timer">⏱ 00:00 / 120:00</span>
+    <button type="button" class="btn btn-accent" id="timer-btn" onclick="toggleTimer()">▶ Iniciar Clase</button>
+    <button type="button" class="btn" onclick="resetTimer()">↺</button>
+    <button type="button" class="btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button type="button" class="btn btn-primary" onclick="window.print()">🖨 Imprimir / PDF</button>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div><strong>UPSE · Período 2026-2 · Manual Operativo del Docente · Modalidad Virtual</strong></div>
+    <h1>Guía del Docente — Preparación e Impartición de Clase Paso a Paso</h1>
+    <p><strong>Asignatura:</strong> Control y Manejo de Sustancias Peligrosas · <strong>Unidad #4:</strong> Gestión de Residuos y Prevención de Accidentes · <strong>Tema:</strong> Buenas prácticas ambientales y de seguridad · <strong>Nivel Bloom:</strong> Análisis.</p>
+  </section>
+
+  <!-- ACCESO DIRECTO A TODOS LOS RECURSOS DE AULA -->
+  <section class="resource-grid">
+    <a class="res-link" href="Material_Didactico_Buenas_practicas_ambientales_y.pdf" target="_blank" rel="noopener noreferrer"><strong>📘 Libro Editorial PDF</strong><small>15 capítulos, MathML y 16 SVGs</small></a>
+    <a class="res-link" href="Presentacion_40_Diapositivas_Buenas_practicas_ambientales_y.html" target="_blank" rel="noopener noreferrer"><strong>🎞 Presentación 40 Diapositivas (HTML)</strong><small>Audio sincronizado 20:18 min</small></a>
+    <a class="res-link" href="Presentacion_40_Diapositivas_Buenas_practicas_ambientales_y.pptx" target="_blank" rel="noopener noreferrer"><strong>📊 PowerPoint Nativo (.pptx)</strong><small>40 slides con F5 y audio automático</small></a>
+    <a class="res-link" href="Plataforma_Interactiva_Buenas_practicas_ambientales_y1.html" target="_blank" rel="noopener noreferrer"><strong>🎬 Plataforma Sincronizada</strong><small>4 Simuladores, Checkpoints y Quiz</small></a>
+    <a class="res-link" href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html" target="_blank" rel="noopener noreferrer"><strong>📋 Guía Maestra de Actividades</strong><small>12 audios, pestañas #tab-* y Rúbrica 5×4</small></a>
+  </section>
+
+  <!-- FASE 0: PREPARACIÓN PREVIA -->
+  <section class="card" id="sec-prep">
+    <h2>0. Lista de Preparación Previa del Docente (Antes de Iniciar la Sesión)</h2>
+    <p>Complete estos 6 puntos al menos 15 minutos antes de la clase síncrona. Su avance se guarda automáticamente en este navegador.</p>
+    <div class="chk-grid">
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="0" onchange="saveDocState()"/>
+    <span><strong>1.</strong> Abrir y probar Presentacion_40_Diapositivas_Buenas_practicas_ambientales_y.pptx (tecla F5) o la versión HTML sincronizada para confirmar audio y proyección 16:9.</span>
+  </label>
+
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="1" onchange="saveDocState()"/>
+    <span><strong>2.</strong> Abrir Plataforma_Interactiva_Buenas_practicas_ambientales_y1.html en el navegador y verificar el funcionamiento de los 4 Simuladores (#sim-1 a #sim-4) y la barra docente.</span>
+  </label>
+
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="2" onchange="saveDocState()"/>
+    <span><strong>3.</strong> Tener abierto Material_Didactico_Buenas_practicas_ambientales_y.pdf para consultas puntuales de ecuaciones (Cap. 4) y normativa ecuatoriana (Cap. 1).</span>
+  </label>
+
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="3" onchange="saveDocState()"/>
+    <span><strong>4.</strong> Compartir con los estudiantes el enlace o archivo Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html (con sus 12 audios explicativos y pestañas #tab-*).</span>
+  </label>
+
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="4" onchange="saveDocState()"/>
+    <span><strong>5.</strong> Verificar la configuración del micrófono, compartir pantalla con audio del sistema activado (Zoom/Teams) y habilitar el chat para las 10 preguntas de participación.</span>
+  </label>
+
+  <label class="chk-row">
+    <input type="checkbox" class="pre-chk" data-idx="5" onchange="saveDocState()"/>
+    <span><strong>6.</strong> Revisar el Solucionario Express de esta guía (Checkpoints 1–5, 3 Problemas de Taller, Anexo B y Quiz P1–P12) para dar retroalimentación inmediata en clase.</span>
+  </label>
+</div>
+  </section>
+
+  <!-- SECCIÓN 1: GUION DIDÁCTICO MINUTO A MINUTO -->
+  <section class="card" id="sec-guion">
+    <h2>1. Secuencia Didáctica Paso a Paso para Impartir la Clase (120 Minutos · 5 Momentos)</h2>
+    <p>Utilice el cronómetro superior para mantener el ritmo de la sesión. Cada momento indica exactamente qué diapositivas proyectar, qué escena de la plataforma abrir, qué preguntas lanzar y qué actividad asignar.</p>
+    
+  <article class="moment-card" id="moment-M1">
+    <div class="m-head">
+      <div>
+        <span class="m-badge">Min 0 – 10 (10 min)</span>
+        <h3>Momento 1 · Apertura, Encuadre Normativo y Activación Diagnóstica</h3>
+        <div class="m-res">📂 Recursos vinculados: Diapositivas 1–7 · Cap. 1 y 2 del PDF · Escenas 1–5 de Plataforma</div>
+      </div>
+      <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="0" onchange="saveDocState()"/> Impartido</label>
+    </div>
+    <ol class="m-steps"><li><strong>Bienvenida y propósito (3 min):</strong> Proyecte las Diapositivas 1 y 2. Presente la arquitectura de 15 capítulos en 3 fases y explique que la unidad articula ingeniería química, gestión ambiental y psicología organizacional (nivel Análisis de Bloom).</li><li><strong>Contexto Ecuador (4 min):</strong> En Diapositivas 3–5 contraste los hitos internacionales (Bhopal 1984, Beirut 2020) con el marco ecuatoriano obligatorio: Decreto Ejecutivo 255 (2024), MDT-2017-0082, IESS C.D. 513, ISO 45003, LOPDP (2021), COA / AM 061 / AM 142 (MAATE) y NTE INEN 2266.</li><li><strong>Activación en vivo (3 min):</strong> Lance las <strong>Preguntas de Participación #1 y #2</strong> en el chat (Diap. 3 y 7) sobre incompatibilidad ácido fosfórico + hipoclorito (gas cloro) y contaminación de basura común con envases agroquímicos. Presente la matriz 45% Formativa + 55% Sumativa = 100% (Diap. 6).</li></ol>
+    <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Enfatice desde el minuto 5 que la prevención no es un gasto burocrático: anticipe que hoy demostrarán matemáticamente un ROI preventivo del 71.56% en una agroindustria de Santa Elena.</div>
+  </article>
+
+  <article class="moment-card" id="moment-M2">
+    <div class="m-head">
+      <div>
+        <span class="m-badge">Min 10 – 35 (25 min)</span>
+        <h3>Momento 2 · Exposición Magistral: Marco Teórico, 8 Ecuaciones y Caso Base AGROSEL</h3>
+        <div class="m-res">📂 Recursos vinculados: Diapositivas 8–21 · Caps. 3, 4 y 5 del PDF · Escenas 6–8 de Plataforma</div>
+      </div>
+      <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="1" onchange="saveDocState()"/> Impartido</label>
+    </div>
+    <ol class="m-steps"><li><strong>Marco Teórico y Doble Jerarquía (8 min):</strong> Proyecte Diapositivas 8–12. Explique el acoplamiento entre Química Verde (Anastas & Warner), Jerarquía de Controles NIOSH, Jerarquía de Residuos COA y Modelo del Queso Suizo (Reason). Lance la <strong>Pregunta #3</strong> (falla activa vs. condición latente).</li><li><strong>Modelado Matemático Ec. 1–8 (9 min):</strong> Con Diapositivas 13–16 explique por qué las barreras actúan multiplicativamente (Ec. 2) y no por suma lineal. Lance la <strong>Pregunta #4</strong> (dos barreras de 0.50 dan ηc = 0.75). Muestre cómo Φpsi (Ec. 3) amplifica ICRQ hasta RSTI (Ec. 4), y presente TVR, IESS 513, ROI y Poisson (Ec. 5–8).</li><li><strong>Caso Base AGROSEL S.A. (8 min):</strong> En Diapositivas 17–21 compare Línea Base (ηc = 36.25%, ICRQ = 37.49, Φpsi = 1.438, RSTI = <strong>53.90 Crítico</strong>, TVR = 10%, P = 72.3%) vs. Intervenido (ηc = 85.82%, RSTI = <strong>10.05 Bajo</strong>, −81.35%, TVR = 52.5%, ROI = <strong>71.56%</strong>, Payback 7.0 meses). Lance la <strong>Pregunta #5</strong>.</li></ol>
+    <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Si desea dinamizar la clase virtual, reproduzca directamente el audio sincronizado de las Diapositivas 14–19 y pause en la Diapositiva 18 para comentar el gráfico nativo de barras.</div>
+  </article>
+
+  <article class="moment-card" id="moment-M3">
+    <div class="m-head">
+      <div>
+        <span class="m-badge">Min 35 – 75 (40 min)</span>
+        <h3>Momento 3 · Práctica Guiada y Demostración en Vivo de los 4 Simuladores</h3>
+        <div class="m-res">📂 Recursos vinculados: Plataforma_Interactiva_...1.html (Escenas 9–19) · Caps. 6 y 8 · ACT-01, ACT-04 a ACT-07</div>
+      </div>
+      <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="2" onchange="saveDocState()"/> Impartido</label>
+    </div>
+    <ol class="m-steps"><li><strong>Práctica Guiada — 5 Checkpoints (12 min):</strong> Abra el Cap. 6 (<code>#view-cap-6</code>) en pantalla compartida. Guíe al grupo en los 2 primeros Checkpoints de Planta QuimiCam Santa Elena (<code>#cp-1</code>: ηc = 0.6920; <code>#cp-2</code>: ICRQ = 16.632) y pida a los estudiantes calcular en vivo <code>#cp-3</code> (RSTI = 23.252), <code>#cp-4</code> (TVR = 40.0%) y <code>#cp-5</code> (ROI = 55.0%) antes de desplegar las respuestas. Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-actividades" target="_blank">ACT-01 (10%)</a>.</li><li><strong>Simuladores 1 y 2 en Vivo (12 min):</strong> Navegue a <code>#view-labs</code>. En <code>#sim-1</code> cargue primero <em>AGROSEL Línea Base</em> y luego <em>AGROSEL Intervenido</em> para mostrar la caída visual de la barra roja a verde. En <code>#sim-2</code> alterne <em>Pico Embarque (Alto Estrés)</em> vs. <em>AGROSEL Intervenido (ISO 45003)</em> mostrando el cambio de semáforo RSTI.</li><li><strong>Simuladores 3, 4 y Python LOPDP (16 min):</strong> En <code>#sim-3</code> cargue <em>AGROSEL Circular</em> (TVR 52.5%, ROI 71.6%). En <code>#sim-4</code> ejecute <em>Estrés Extremo PYME</em> (observe alerta roja de <strong>BRECHA LOPDP</strong> con k = 3) y luego <em>AGROSEL Intervenido (Seguro)</em> (P95 < 15 y <strong>CUMPLE LOPDP</strong> con k = 6). Muestre el script Python 3 del Cap. 8 y lance la <strong>Pregunta #7</strong>. Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-laboratorios" target="_blank">ACT-04 a ACT-07 (20%)</a>.</li></ol>
+    <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Active el botón «🎬 Auto: ON» en las Escenas 13–19 de la Plataforma Sincronizada si desea que la plataforma mueva automáticamente los deslizadores mientras usted resuelve dudas en el chat.</div>
+  </article>
+
+  <article class="moment-card" id="moment-M4">
+    <div class="m-head">
+      <div>
+        <span class="m-badge">Min 75 – 105 (30 min)</span>
+        <h3>Momento 4 · Talleres, Decisiones Gerenciales, Consultoría Senior e Investigación</h3>
+        <div class="m-res">📂 Recursos vinculados: Diapositivas 23–36 · Caps. 7, 9, 10, 11 y 12 · ACT-02, ACT-08 a ACT-11</div>
+      </div>
+      <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="3" onchange="saveDocState()"/> Impartido</label>
+    </div>
+    <ol class="m-steps"><li><strong>Taller Aplicativo Progresivo (8 min):</strong> Con Diapositivas 23–24 revise la lógica de resolución de los 3 problemas (Florícola, Camaronera con IESS 513, y Pinturas Guayas). Lance la <strong>Pregunta #6</strong> sobre por qué elegir la Alternativa A solo por menor inversión inicial ($28k vs. $41k) es un error estratégico. Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-talleres" target="_blank">ACT-02 (10%)</a>.</li><li><strong>Sensibilidad, Memorando y Consultoría 30–90–180d (12 min):</strong> Con Diapositivas 31–34 explique las dos leyes de sensibilidad (ingeniería primero, luego control psicosocial), la estructura en 4 bloques del Memorando Ejecutivo (<strong>Pregunta #8</strong>) y el principio de precaución ante datos incompletos en Consorcio Costa Sur (hoja de ruta 30–90–180 días). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-tareas" target="_blank">ACT-08 y ACT-09 (20%)</a>.</li><li><strong>Investigación Scopus/SciELO y Proyecto Integrador (10 min):</strong> Con Diapositivas 35–36 presente el protocolo PICO (n ≥ 128, CEISH, LOPDP — <strong>Pregunta #9</strong>) y el cronograma de 6 semanas (E1–E5) del Proyecto Integrador. Abra el simulador de Rúbrica 5×4 en la Guía de Actividades para enseñar a los estudiantes cómo autoevaluar su nota sobre 10. Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-investigacion" target="_blank">ACT-10 (10%)</a> y <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-proyecto-final" target="_blank">ACT-11 (15%)</a>.</li></ol>
+    <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Recuerde a los estudiantes que cada actividad en la Guía Maestra incluye un audio independiente de 40–50 segundos que les recuerda exactamente qué deben entregar.</div>
+  </article>
+
+  <article class="moment-card" id="moment-M5">
+    <div class="m-head">
+      <div>
+        <span class="m-badge">Min 105 – 120 (15 min)</span>
+        <h3>Momento 5 · Tablero de 8 KPIs, Anexo B, Demostración del Quiz y Cierre</h3>
+        <div class="m-res">📂 Recursos vinculados: Diapositivas 37–40 · Caps. 13–15 · #view-quiz · ACT-03 y ACT-12</div>
+      </div>
+      <label class="m-done-lbl"><input type="checkbox" class="mom-chk" data-idx="4" onchange="saveDocState()"/> Impartido</label>
+    </div>
+    <ol class="m-steps"><li><strong>Tablero de 8 KPIs y Dataset Anexo B (6 min):</strong> Proyecte Diapositivas 37–38. Repase las metas calibradas para Ecuador (RSTI < 15, TVR ≥ 50%, IF ≤ 2.0, Ipsi < 35, SGA 100%, ROI ≥ 40%, MAATE 100%, LOPDP k ≥ 5) y muestre cómo priorizar <strong>P-03 Acuícola Santa Elena</strong> (RSTI = 49.65). Demuestre el Glosario y Checklist del Cap. 15 (Escenas 24–25). Asigne <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-talleres" target="_blank">ACT-03 (5%)</a>.</li><li><strong>Demostración del Quiz Analítico (5 min):</strong> Abra <code>#view-quiz</code> en la plataforma y resuelva colectivamente la pregunta P1 para mostrar la realimentación inmediata. Indique el plazo para completar los 12 reactivos de <a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-evaluaciones" target="_blank">ACT-12 (10%)</a>.</li><li><strong>Cierre reflexivo (4 min):</strong> Proyecte Diapositivas 39–40 y cierre con la <strong>Pregunta de Participación #10</strong> en foro/chat: «¿Qué buena práctica implementarían primero mañana en una PYME de Santa Elena y con qué argumento técnico-financiero la defenderían?».</li></ol>
+    <div class="m-tip"><strong>💡 Recomendación pedagógica para el docente:</strong> Antes de desconectarse, confirme que todos los alumnos descargaron la carpeta completa o los enlaces a la Plataforma Sincronizada y la Guía Maestra de Actividades.</div>
+  </article>
+
+  </section>
+
+  <!-- SECCIÓN 2: CLAVES DE RESPUESTA Y SOLUCIONARIO EXPRESS -->
+  <section class="card" id="sec-claves">
+    <h2>2. Banco Rápido de Claves para el Docente (Preguntas en Vivo y Solucionario Express)</h2>
+    <h3>2.1 Claves de las 10 Preguntas de Participación en Vivo (Presentación de 40 Diapositivas)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Diap.</th><th>Pregunta / Situación Planteada</th><th>Respuesta Esperada (Guía Docente)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>#1</strong></td><td>Diap. 3</td><td>Mezcla de ácido fosfórico + hipoclorito de sodio al 12%.</td><td>Libera gas cloro (Cl₂) altamente tóxico por incompatibilidad química; infringe NTE INEN 2266 y DE 255.</td></tr><tr><td><strong>#2</strong></td><td>Diap. 7</td><td>Envase con fungicida arrojado a basura común.</td><td>Contamina todo el lote y lo convierte legalmente en desecho peligroso (AM 061/142), multiplicando la tarifa del gestor MAATE.</td></tr><tr><td><strong>#3</strong></td><td>Diap. 10</td><td>Falla activa vs. condición latente (Reason).</td><td>Falla activa = error inmediato del operario; condición latente = decisión organizacional previa (recortes, turnos extremos) que facilita el error.</td></tr><tr><td><strong>#4</strong></td><td>Diap. 14</td><td>Dos barreras independientes de 0.50 cada una.</td><td>ηc = 1 − (0.50 × 0.50) = 0.75 (75%), nunca 100%, por acción multiplicativa sobre el riesgo residual.</td></tr><tr><td><strong>#5</strong></td><td>Diap. 20</td><td>Sostenibilidad del ahorro ambiental si suben precios químicos.</td><td>Dosificar con precisión y evitar mermas reduce simultáneamente el volumen comprado de insumos y el costo de disposición final.</td></tr><tr><td><strong>#6</strong></td><td>Diap. 24</td><td>Error al elegir Alternativa A ($28k) frente a B ($41k).</td><td>Deja el RSTI en zona moderada (24.33) y sacrifica $18,000 anuales de beneficio neto adicional y +28 pp de ROI.</td></tr><tr><td><strong>#7</strong></td><td>Diap. 28</td><td>Reporte MDT-2017-0082 de 3 operarios en turno nocturno.</td><td>No puede publicarse aislado (k = 3 < 5 viola LOPDP); debe agregarse con otro turno o área hasta lograr k ≥ 5.</td></tr><tr><td><strong>#8</strong></td><td>Diap. 32</td><td>Desembolsos condicionados al cumplimiento de KPIs.</td><td>Mitiga el riesgo financiero percibido por gerencia y demuestra gobernanza y rendición de cuentas verificable.</td></tr><tr><td><strong>#9</strong></td><td>Diap. 35</td><td>Necesidad de aprobación CEISH en investigación SST.</td><td>Garantiza consentimiento informado, ausencia de coerción laboral y resguardo ético-legal de datos de salud (LOPDP).</td></tr><tr><td><strong>#10</strong></td><td>Diap. 39</td><td>Primera buena práctica a implementar en PYME de Santa Elena.</td><td>Respuesta integradora: inventario SGA + cubetos 110% + segregación (contención inmediata) acoplada a control de fatiga y ROI.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 Solucionario Express para Retroalimentación Inmediata en Aula</h3>
+    <div class="keys-grid">
+      <div class="key-box">
+        <h4>✅ Caso Base AGROSEL (Cap. 5)</h4>
+        <ul>
+          <li><strong>Base:</strong> ηc=0.3625 · ICRQ=37.49 · Φpsi=1.438 · RSTI=<strong>53.90 (Crítico)</strong> · TVR=10% · IF=5.0 · IG=80.0 · P=72.3%</li>
+          <li><strong>Interv.:</strong> ηc=0.8582 · ICRQ=8.33 · Φpsi=1.206 · RSTI=<strong>10.05 (−81.35%)</strong> · TVR=52.5% · ROI=<strong>71.56%</strong> (B/C=1.72)</li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ 5 Checkpoints QuimiCam (Cap. 6 · ACT-01)</h4>
+        <ul>
+          <li><strong>CP-1:</strong> ηc = 0.6920 (69.20%)</li>
+          <li><strong>CP-2:</strong> Peligro bruto = 54.00 · ICRQ = 16.6320</li>
+          <li><strong>CP-3:</strong> Φpsi = 1.3980 · RSTI = 23.2515 (Moderado)</li>
+          <li><strong>CP-4:</strong> TVR = 40.0% · Mpel = 1,080 kg/mes</li>
+          <li><strong>CP-5:</strong> Benef. = $37,200 · ROI = 55.00% (B/C = 1.55)</li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ Taller 3 Problemas (Cap. 7 · ACT-02)</h4>
+        <ul>
+          <li><strong>P1 Florícola:</strong> ηc=0.7075 · ICRQ=12.29 · TVR=40% · Mpel=900 kg</li>
+          <li><strong>P2 Camaronera:</strong> ηc=0.61 · ICRQ=28.08 · RSTI=41.45 · IF=6.25 · IG=106.25 · TR=17 · P=49.88%</li>
+          <li><strong>P3 Pinturas:</strong> Alt A (RSTI 24.33, ROI 50%) vs <strong>Alt B (RSTI 12.84, ROI 78.05%, B/C 1.78 ★)</strong></li>
+        </ul>
+      </div>
+      <div class="key-box">
+        <h4>✅ Anexo B (ACT-03) y Quiz P1–P12 (ACT-12)</h4>
+        <ul>
+          <li><strong>Prioridad #1 Anexo B:</strong> P-03 Acuícola Santa Elena (RSTI=49.65, TVR=25%).</li>
+          <li><strong>Claves Quiz P1–P12:</strong> P1:<strong>A</strong> · P2:<strong>B</strong> · P3:<strong>B</strong> · P4:<strong>B</strong> · P5:<strong>B</strong> · P6:<strong>A</strong> · P7:<strong>B</strong> · P8:<strong>B</strong> · P9:<strong>B</strong> · P10:<strong>B</strong> · P11:<strong>B</strong> · P12:<strong>B</strong>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: PLAN DE SEGUIMIENTO DE 6 SEMANAS -->
+  <section class="card" id="sec-semanas">
+    <h2>3. Cronograma Docente de Seguimiento y Calificación (6 Semanas · 100% Exacto)</h2>
+    <p>Evaluación Diagnóstica (0% habilitante) + Formativa (<strong>45%</strong>: ACT-01 a ACT-07) + Sumativa (<strong>55%</strong>: ACT-08 a ACT-12) = <strong>100%</strong>. Haga clic en cada enlace para ir directo a la pestaña correspondiente de la Guía de Actividades.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Semana</th><th>Contenidos y Capítulos</th><th>Actividades Evaluables</th><th>Foco de Retroalimentación Docente</th><th>Acceso Directo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Semana 1</strong></td><td>Caps. 1–5 · Diagnóstico y Fundamentos</td><td><strong>ACT-01 (Checkpoints, 10%)</strong></td><td>Verificar cálculos exactos de QuimiCam (ηc=0.6920, RSTI=23.252) y dudas sobre DE 255 / MAATE.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-actividades" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr><tr><td><strong>Semana 2</strong></td><td>Caps. 6–7 · Taller y Dataset</td><td><strong>ACT-02 (Taller, 10%) · ACT-03 (Anexo B, 5%)</strong></td><td>Revisar operaciones intermedias sin omitir pasos y validar priorización de P-03 Acuícola Santa Elena.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-talleres" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr><tr><td><strong>Semana 3</strong></td><td>Cap. 8 · Laboratorios y Python LOPDP</td><td><strong>ACT-04, ACT-05, ACT-06, ACT-07 (20%)</strong></td><td>Evaluar capturas de presets en #sim-1 a #sim-4, corrida Monte Carlo y auditoría k-anonimato ≥ 5.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-laboratorios" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr><tr><td><strong>Semana 4</strong></td><td>Caps. 9–10 · Decisiones Gerenciales</td><td><strong>ACT-08 (Memo, 10%) · ACT-09 (30-90-180d, 10%)</strong></td><td>Retroalimentar persuasión ejecutiva (ROI 71.56%) e hipótesis conservadoras en Consorcio Costa Sur.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-tareas" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr><tr><td><strong>Semana 5</strong></td><td>Cap. 11 · Investigación Aplicada</td><td><strong>ACT-10 (Protocolo Scopus/SciELO, 10%)</strong></td><td>Validar coherencia PICO, muestra n ≥ 128, estadística (Wilcoxon/SEM) y ética CEISH + LOPDP.</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-investigacion" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr><tr><td><strong>Semana 6</strong></td><td>Caps. 12–13 · Proyecto Final y Quiz</td><td><strong>ACT-11 (Proyecto E1–E5, 15%) · ACT-12 (Quiz, 10%)</strong></td><td>Calificar defensa ejecutiva con Rúbrica Analítica 5×4 y consolidar actas al 100% (45% Form + 55% Sum).</td><td><a href="Guia_Actividades_Tareas_Evaluaciones_Buenas_practicas_ambientales_y.html#tab-proyecto-final" target="_blank" rel="noopener noreferrer">Abrir pestaña →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script>
+const DOC_KEY = 'upse_guia_docente_u4_t4_v1';
+let dState = { theme: 'light', pre: {}, mom: {} };
+let secElapsed = 0;
+let timerInt = null;
+
+function loadDocState() {
+  try {
+    const raw = localStorage.getItem(DOC_KEY);
+    if (raw) dState = Object.assign(dState, JSON.parse(raw));
+  } catch (e) {}
+  document.documentElement.setAttribute('data-theme', dState.theme || 'light');
+  document.getElementById('theme-btn').textContent = dState.theme === 'dark' ? '☀️' : '🌙';
+  document.querySelectorAll('.pre-chk').forEach(c => { c.checked = !!dState.pre[c.getAttribute('data-idx')]; });
+  document.querySelectorAll('.mom-chk').forEach(c => { c.checked = !!dState.mom[c.getAttribute('data-idx')]; });
+}
+function saveDocState() {
+  document.querySelectorAll('.pre-chk').forEach(c => { dState.pre[c.getAttribute('data-idx')] = c.checked; });
+  document.querySelectorAll('.mom-chk').forEach(c => { dState.mom[c.getAttribute('data-idx')] = c.checked; });
+  try { localStorage.setItem(DOC_KEY, JSON.stringify(dState)); } catch (e) {}
+}
+function toggleTheme() {
+  dState.theme = dState.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', dState.theme);
+  document.getElementById('theme-btn').textContent = dState.theme === 'dark' ? '☀️' : '🌙';
+  saveDocState();
+}
+function renderTimer() {
+  const m = Math.floor(secElapsed / 60), s = secElapsed % 60;
+  document.getElementById('live-timer').textContent = '⏱ ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ' / 120:00';
+}
+function toggleTimer() {
+  const btn = document.getElementById('timer-btn');
+  if (timerInt) {
+    clearInterval(timerInt); timerInt = null;
+    btn.textContent = '▶ Reanudar';
+  } else {
+    timerInt = setInterval(() => { secElapsed++; renderTimer(); }, 1000);
+    btn.textContent = '⏸ Pausar';
+  }
+}
+function resetTimer() {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  secElapsed = 0; renderTimer();
+  document.getElementById('timer-btn').textContent = '▶ Iniciar Clase';
+}
+window.addEventListener('DOMContentLoaded', loadDocState);
+</script>
+</body>
+</html>
